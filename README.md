@@ -19,6 +19,12 @@ The BotNest application backend remains a separate service and repository. It
 owns user data, OAuth grants, Telegram credentials, and the production MCP at
 `https://botnest.app/mcp`; none of those secrets are copied into a plugin.
 
+
+BotNest 1.2 adds approved Telegram group access. Ask to read or search a
+connected group, reply in a thread, or send an attachment. Use the ChatGPT
+Work archive for MCP Events on a compatible host. All distributions share
+the production MCP endpoint at https://botnest.app/mcp.
+
 ## Platform model
 
 | Platform | Distribution | Runtime connection |
@@ -116,6 +122,7 @@ python3 scripts/check_production.py
 The package command creates:
 
 - `dist/botnest-codex-<version>.zip`
+- `dist/botnest-work-<version>.zip`
 - `dist/botnest-claude-<version>.zip`
 - `dist/botnest-perplexity-<version>.zip`
 - `dist/botnest-perplexity-skill-<version>.zip`

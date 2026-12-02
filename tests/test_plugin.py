@@ -178,7 +178,7 @@ class PluginPackageTests(unittest.TestCase):
             submission["$schema"],
             "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
         )
-        self.assertEqual(len(submission["test_cases"]), 5)
+        self.assertEqual(len(submission["test_cases"]), 9)
         self.assertEqual(len(submission["negative_test_cases"]), 3)
         serialized = json.dumps(submission)
         self.assertIn("Review Sandbox", serialized)
@@ -240,6 +240,11 @@ class McpBridgeTests(unittest.TestCase):
             "get_telegram_bot_profile": (False, False, False),
             "update_telegram_bot_profile": (False, True, True),
         }
+        for tool in load_json(PLUGIN / "assets" / "agent-tools.json"):
+            annotation = tool["annotations"]
+            expected_annotations[tool["name"]] = tuple(
+                annotation[name] for name in ("readOnlyHint", "destructiveHint", "openWorldHint")
+            )
         self.assertEqual({tool["name"] for tool in tools}, set(expected_annotations))
         for tool in tools:
             self.assertEqual(tool["inputSchema"]["type"], "object")

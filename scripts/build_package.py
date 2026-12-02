@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "botnest"
+WORK_PLUGIN = ROOT / "platforms" / "chatgpt" / "botnest"
 CLAUDE_PLUGIN = ROOT / "platforms" / "claude" / "botnest"
 PERPLEXITY_PLUGIN = ROOT / "platforms" / "perplexity" / "botnest"
 SKILL = PLUGIN / "skills" / "create-telegram-bot"
@@ -42,6 +43,7 @@ def main() -> None:
     )
     version = manifest["version"]
     codex_output = DIST / f"botnest-codex-{version}.zip"
+    work_output = DIST / f"botnest-work-{version}.zip"
     claude_output = DIST / f"botnest-claude-{version}.zip"
     perplexity_output = DIST / f"botnest-perplexity-{version}.zip"
     perplexity_skill_output = DIST / f"botnest-perplexity-skill-{version}.zip"
@@ -72,6 +74,14 @@ def main() -> None:
         if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
     )
     skill_files = sorted(path for path in SKILL.rglob("*") if path.is_file())
+    with ZipFile(work_output, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+        for path in sorted(WORK_PLUGIN.rglob("*")):
+            if path.is_file():
+                info = ZipInfo(path.relative_to(WORK_PLUGIN).as_posix(), (2026, 1, 1, 0, 0, 0))
+                info.compress_type = ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                archive.writestr(info, path.read_bytes())
+
     write_archive(codex_output, PLUGIN, codex_files)
     write_archive(claude_output, CLAUDE_PLUGIN, claude_files)
     write_archive(perplexity_output, PERPLEXITY_PLUGIN, perplexity_files)
@@ -79,6 +89,7 @@ def main() -> None:
     write_archive(perplexity_skill_output, SKILL, skill_files)
 
     print(codex_output.relative_to(ROOT))
+    print(work_output.relative_to(ROOT))
     print(claude_output.relative_to(ROOT))
     print(perplexity_output.relative_to(ROOT))
     print(skill_output.relative_to(ROOT))

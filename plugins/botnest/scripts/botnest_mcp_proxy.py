@@ -361,6 +361,14 @@ for _tool in REMOTE_TOOLS:
             _tool["inputSchema"]["properties"][_field] = _ARGUMENT_SCHEMAS[_field]
 
 
+# Bundled from the Rust gateway tool catalog so tools/list works before OAuth.
+REMOTE_TOOLS.extend(json.loads(
+    (Path(__file__).resolve().parents[1] / "assets" / "agent-tools.json").read_text(
+        encoding="utf-8"
+    )
+))
+
+
 class HttpFailure(RuntimeError):
     def __init__(self, status: int, payload: object) -> None:
         super().__init__(f"HTTP {status}")
@@ -770,7 +778,7 @@ def dispatch(message: object) -> dict[str, Any] | None:
             {
                 "protocolVersion": requested,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "BotNest", "version": "0.8.0"},
+                "serverInfo": {"name": "BotNest", "version": "1.2.0"},
                 "instructions": (
                     "Use connect_botnest when authorization is required. Show "
                     "the HTTPS Telegram link; never ask for a callback URL, "

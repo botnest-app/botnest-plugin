@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "botnest",
+  "version": "1.2.0",
+  "description": "Create Telegram bots and work with explicitly connected private chats and groups.",
+  "author": {
+    "name": "botnest",
+    "url": "https://botnest.app/"
+  },
+  "homepage": "https://botnest.app/",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/create-telegram-bot/SKILL.md",
+      "interface": {
+        "displayName": "botnest",
+        "shortDescription": "Create bots and connect Telegram chats",
+        "developerName": "botnest",
+        "category": "Productivity",
+        "websiteURL": "https://botnest.app/",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "privacyPolicyURL": "https://botnest.app/legal/privacy/",
+        "termsOfServiceURL": "https://botnest.app/legal/offer/"
+      }
+    }
+  }
+}

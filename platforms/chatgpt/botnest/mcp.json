@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "botnest": {
+      "type": "streamable-http",
+      "url": "https://botnest.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationServerBase": "https://botnest.app",
+            "resource": "https://botnest.app/mcp",
+            "baseScopes": [
+              "bots:read",
+              "bots:create",
+              "bots:publish"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
