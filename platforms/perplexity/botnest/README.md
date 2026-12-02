@@ -12,7 +12,7 @@ used by ChatGPT and Claude.
 3. Enter the following values:
    - Name: `BotNest — Telegram Bot Builder`
    - MCP Server URL: `https://botnest.app/mcp`
-   - Description: `Create, inspect, improve, diagnose, brand, and publish Telegram bots with BotNest.`
+   - Description: `Create Telegram bots and work with explicitly connected private chats and groups.`
    - Authentication: `OAuth 2.0`
    - Transport: `Streamable HTTP`
    - Icon: `icon.png`
@@ -28,7 +28,7 @@ client ID or client secret is required. The supported Perplexity callbacks are:
 
 ## Add the skill in Perplexity Computer
 
-1. Build or download `botnest-perplexity-skill-1.1.8.zip`.
+1. Build or download `botnest-perplexity-skill-1.2.0.zip`.
 2. Open **Customize → Skills → + Create skill → Upload a skill**.
 3. Upload the archive and enable **create-telegram-bot** under My skills.
 4. Keep the BotNest connector enabled in **Customize → Connectors**.

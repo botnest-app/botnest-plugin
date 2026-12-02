@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "botnest.plugin.json"
 CODEX_PLUGIN = ROOT / "plugins" / "botnest"
 CLAUDE_PLUGIN = ROOT / "platforms" / "claude" / "botnest"
+WORK_PLUGIN = ROOT / "platforms" / "chatgpt" / "botnest"
 PERPLEXITY_PLUGIN = ROOT / "platforms" / "perplexity" / "botnest"
 
 
@@ -328,6 +329,46 @@ to {config['legal']['support_url']}.
     return text.encode("utf-8")
 
 
+def work_manifest(config: dict[str, Any]) -> dict[str, Any]:
+    interface = config["codex"]["interface"]
+    return {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "name": config["name"],
+        "version": config["version"],
+        "description": config["description"],
+        "author": {"name": config["author"]["name"], "url": config["author"]["url"]},
+        "homepage": config["homepage"],
+        "extensions": {"com.openai": {
+            "onboardingSkill": "./skills/create-telegram-bot/SKILL.md",
+            "interface": {
+                **{key: interface[key] for key in ("displayName", "shortDescription", "developerName", "category", "websiteURL")},
+                "capabilities": ["Read", "Write"],
+                "privacyPolicyURL": config["legal"]["privacy_policy_url"],
+                "termsOfServiceURL": config["legal"]["terms_of_service_url"],
+            },
+        }},
+    }
+
+
+def work_mcp(config: dict[str, Any]) -> dict[str, Any]:
+    service = config["service"]
+    oauth = service["oauth"]
+    return {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+        "mcpServers": {config["name"]: {
+            "type": "streamable-http",
+            "url": service["mcp_url"],
+            "extensions": {"com.openai": {"auth": {
+                "type": "oauth",
+                "client": {"mode": "dcr"},
+                "authorizationServerBase": service["base_url"].rstrip("/"),
+                "resource": oauth["resource"],
+                "baseScopes": oauth["scopes"].split(),
+            }}},
+        }},
+    }
+
+
 def generated_files(config: dict[str, Any]) -> dict[Path, bytes]:
     license_bytes = (ROOT / "LICENSE").read_bytes()
     result = {
@@ -337,6 +378,9 @@ def generated_files(config: dict[str, Any]) -> dict[Path, bytes]:
         CODEX_PLUGIN / ".mcp.json": json_bytes(codex_mcp(config)),
         CODEX_PLUGIN / "runtime.json": json_bytes(runtime_config(config)),
         CODEX_PLUGIN / "LICENSE": license_bytes,
+        WORK_PLUGIN / "LICENSE": license_bytes,
+        WORK_PLUGIN / "plugin.json": json_bytes(work_manifest(config)),
+        WORK_PLUGIN / "mcp.json": json_bytes(work_mcp(config)),
         ROOT / ".agents" / "plugins" / "marketplace.json": json_bytes(
             codex_marketplace(config)
         ),
@@ -370,6 +414,7 @@ def generated_files(config: dict[str, Any]) -> dict[Path, bytes]:
                 result[CLAUDE_PLUGIN / relative] = source.read_bytes()
                 if source_root_name == "skills":
                     result[PERPLEXITY_PLUGIN / relative] = source.read_bytes()
+                    result[WORK_PLUGIN / relative] = source.read_bytes()
     return result
 
 

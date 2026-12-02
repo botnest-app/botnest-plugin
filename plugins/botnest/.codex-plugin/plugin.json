@@ -1,7 +1,7 @@
 {
   "name": "botnest",
-  "version": "1.1.8",
-  "description": "Create, improve, diagnose, brand, and publish production-ready Telegram bots with botnest.",
+  "version": "1.2.0",
+  "description": "Create Telegram bots and work with explicitly connected private chats and groups.",
   "author": {
     "name": "botnest",
     "email": "support@botnest.app",
@@ -21,8 +21,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "botnest",
-    "shortDescription": "Create and customize Telegram bots",
-    "longDescription": "Create, edit, and publish Telegram bots from plain-language requests. botnest designs and validates flows, including personal reminders and notifications, connects LLM providers, diagnoses errors, and manages names, descriptions, commands, and avatars.",
+    "shortDescription": "Create bots and connect Telegram chats",
+    "longDescription": "Create, edit, and publish Telegram bots from plain-language requests. Connect a private chat or an approved group to search its history and send replies and attachments.",
     "developerName": "botnest",
     "category": "Productivity",
     "capabilities": [
@@ -33,7 +33,7 @@
     "defaultPrompt": [
       "Create a Telegram bot for booking appointments",
       "Create a bot with personal meeting reminders",
-      "Update the behavior and profile of my latest bot"
+      "Show recent messages in my connected Telegram group"
     ],
     "brandColor": "#6557E8",
     "composerIcon": "./assets/icon.png",

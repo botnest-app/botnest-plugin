@@ -2,7 +2,7 @@
   "platform": "perplexity",
   "distribution": "custom-remote-connector",
   "name": "BotNest — Telegram Bot Builder",
-  "description": "Create, inspect, improve, diagnose, brand, and publish Telegram bots with BotNest.",
+  "description": "Create Telegram bots and work with explicitly connected private chats and groups.",
   "mcp_server_url": "https://botnest.app/mcp",
   "transport": "Streamable HTTP",
   "authentication": {
@@ -16,6 +16,6 @@
     ]
   },
   "icon": "icon.png",
-  "skill_archive": "botnest-perplexity-skill-1.1.8.zip",
+  "skill_archive": "botnest-perplexity-skill-1.2.0.zip",
   "submission_file": "PERPLEXITY_SUBMISSION.md"
 }

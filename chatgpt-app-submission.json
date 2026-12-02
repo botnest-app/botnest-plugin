@@ -4,7 +4,7 @@
   "app_info": {
     "display_name": "botnest",
     "subtitle": "Create & host bots",
-    "description": "botnest helps you create, configure, troubleshoot, customize, and publish Telegram bots through ChatGPT.",
+    "description": "Create and host Telegram bots, then read and search messages, send text and files, and monitor new messages in private chats and explicitly connected groups.",
     "category": "PRODUCTIVITY"
   },
   "tools": {
@@ -115,6 +115,150 @@
         "open_world_justification": "Changes publicly visible Telegram profile data and bot configuration through the Telegram API.",
         "destructive_justification": "Can overwrite existing profile fields or remove the current avatar, with rollback attempted only if a multi-step update fails."
       }
+    },
+    "connect_telegram_agent": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates a pending request and may queue a private Telegram confirmation for the verified owner.",
+        "open_world_justification": "May send a confirmation prompt to the verified bot owner in Telegram.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "get_telegram_agent_status": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads data scoped to the authenticated user and confirmed BotNest connection.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "disconnect_telegram_agent": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Updates private connection state, upload staging, or a confirmed chat delivery queue.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Revokes the requested connection and stops pending work for it."
+      }
+    },
+    "list_telegram_agent_messages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads data scoped to the authenticated user and confirmed BotNest connection.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "send_telegram_agent_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Updates private connection state, upload staging, or a confirmed chat delivery queue.",
+        "open_world_justification": "Sends a user-requested message or attachment to the verified owner or an explicitly approved Telegram group.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "get_telegram_agent_delivery": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads data scoped to the authenticated user and confirmed BotNest connection.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "get_telegram_agent_media": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads data scoped to the authenticated user and confirmed BotNest connection.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "read_telegram_agent_media_chunk": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads data scoped to the authenticated user and confirmed BotNest connection.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "connect_telegram_agent_chat": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Updates private connection state, upload staging, or a confirmed chat delivery queue.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "list_telegram_agent_chats": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads data scoped to the authenticated user and confirmed BotNest connection.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
+    },
+    "disconnect_telegram_agent_chat": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Updates private connection state, upload staging, or a confirmed chat delivery queue.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Revokes the requested connection and stops pending work for it."
+      }
+    },
+    "upload_telegram_agent_media": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Updates private connection state, upload staging, or a confirmed chat delivery queue.",
+        "open_world_justification": "Uses the authenticated BotNest connection and its scoped Telegram data or owner approval flow.",
+        "destructive_justification": "Does not delete chat history, replace bot flows, or send messages without the corresponding user operation."
+      }
     }
   },
   "test_cases": [
@@ -156,6 +300,38 @@
       "file_attachment_urls": null,
       "tools_triggered": "list_bots, get_telegram_bot_profile, update_telegram_bot_profile",
       "expected_output": "Shows the stored profile and updates only short_description to 'OpenAI review demo bot'. A subsequent profile read returns the same value. The bot_id and existing name are preserved. The response explicitly marks review_sandbox=true and does not claim a public Telegram profile change.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Live Telegram account. Use a test group you administer, explain logging to its participants, and use your own BotNest bot. The disclosed browser-only review sandbox does not grant live Telegram access.",
+      "user_prompt": "Connect my test bot and its Telegram group. Show the group when I have approved it.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_bots, get_telegram_agent_status, connect_telegram_agent, connect_telegram_agent_chat, list_telegram_agent_chats",
+      "expected_output": "The owner approves the private connection in Telegram and posts the group command as a group administrator. Only then does the test group appear as connected.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Use the explicitly connected test group. Post a photo with the caption Release fixture in Telegram, then ask ChatGPT for it.",
+      "user_prompt": "Find Release fixture in my Telegram test group. Show me who posted it and retrieve its original photo.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_telegram_agent_messages, get_telegram_agent_media, read_telegram_agent_media_chunk",
+      "expected_output": "The matching message has its sender, timestamp, and photo attachment. The photo returns as an image on supported hosts or via the private file transfer.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Use the test group only. Supply a small non-sensitive test image in a host which can pass attachment bytes to tools.",
+      "user_prompt": "Reply to Release fixture in that Telegram group with this image and caption Test reply.",
+      "file_attachment_urls": null,
+      "tools_triggered": "upload_telegram_agent_media, send_telegram_agent_message, get_telegram_agent_delivery",
+      "expected_output": "Telegram shows the image as a reply in the same group and topic. The tool exposes queued and sent states separately.",
+      "expected_output_url": null
+    },
+    {
+      "description": "After live testing, remove the group and bot connection from your own account.",
+      "user_prompt": "Disconnect the Telegram test group and the agent connection.",
+      "file_attachment_urls": null,
+      "tools_triggered": "disconnect_telegram_agent_chat, disconnect_telegram_agent",
+      "expected_output": "The chat is no longer available for reads, new sends, or events through the revoked connection.",
       "expected_output_url": null
     }
   ],

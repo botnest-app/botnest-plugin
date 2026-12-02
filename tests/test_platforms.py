@@ -73,6 +73,16 @@ class GeneratedPlatformTests(unittest.TestCase):
         )
         self.assertTrue((ROOT / connector["submission_file"]).is_file())
 
+    def test_work_uses_the_canonical_version_endpoint_and_skill(self):
+        work = ROOT / "platforms" / "chatgpt" / "botnest"
+        manifest = load_json(work / "plugin.json")
+        self.assertEqual(manifest["version"], self.config["version"])
+        server = load_json(work / "mcp.json")["mcpServers"]["botnest"]
+        self.assertEqual(server["url"], self.config["service"]["mcp_url"])
+        self.assertEqual(server["extensions"]["com.openai"]["auth"]["resource"], server["url"])
+        skill = manifest["extensions"]["com.openai"]["onboardingSkill"]
+        self.assertIn("connect_telegram_agent_chat", (work / skill).read_text())
+
     def test_claude_uses_remote_mcp_package(self):
         marketplace = load_json(ROOT / ".claude-plugin" / "marketplace.json")
         self.assertEqual(marketplace["plugins"][0]["source"], "./platforms/claude/botnest")
