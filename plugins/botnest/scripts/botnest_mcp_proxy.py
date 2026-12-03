@@ -778,7 +778,7 @@ def dispatch(message: object) -> dict[str, Any] | None:
             {
                 "protocolVersion": requested,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "BotNest", "version": "1.2.0"},
+                "serverInfo": {"name": "BotNest", "version": PLUGIN_VERSION},
                 "instructions": (
                     "Use connect_botnest when authorization is required. Show "
                     "the HTTPS Telegram link; never ask for a callback URL, "

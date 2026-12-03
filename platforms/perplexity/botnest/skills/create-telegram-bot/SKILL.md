@@ -454,11 +454,16 @@ code. Use the HTTPS authorization or confirmation link returned by the tool.
    normal creation and publication steps. Check get_telegram_agent_status and
    call connect_telegram_agent when needed. The bot owner approves in Telegram.
 2. For a group, first check list_telegram_agent_chats. To connect a new group,
-   call connect_telegram_agent_chat and show the one-time command and add-bot
-   link. The owner must be a group administrator and post the command in the
-   exact group after telling members what the bot will record. Make sure the
-   bot can receive normal messages there. Telegram privacy mode can restrict
-   it to commands and replies. Check the connected-chat list after confirmation.
+   call connect_telegram_agent_chat and show confirmation_url as **Connect group
+   in Telegram**. The bot owner opens it, chooses a group they administer and
+   confirms. Explain that BotNest will store new group messages and that they
+   should tell the members. Telegram adds the bot when required and sends
+   confirmation automatically. When requests_administrator is true, tell them
+   that the Telegram dialog requests basic admin access in the selected group
+   so the bot can receive ordinary messages. Check list_telegram_agent_chats
+   after confirmation. If the bot is already in a group and Telegram still
+   restricts ordinary messages, request another link with as_administrator=true
+   and explain the role before showing it.
 3. Pass the selected chat_id to list_telegram_agent_messages and
    send_telegram_agent_message. Omit it for the owner's private chat. Prefer
    order=newest for recent context. Search using query and add date, author
