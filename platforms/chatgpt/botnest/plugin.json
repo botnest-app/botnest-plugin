@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "botnest",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Create Telegram bots and work with explicitly connected private chats and groups.",
   "author": {
     "name": "botnest",

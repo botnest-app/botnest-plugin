@@ -307,7 +307,7 @@
       "user_prompt": "Connect my test bot and its Telegram group. Show the group when I have approved it.",
       "file_attachment_urls": null,
       "tools_triggered": "list_bots, get_telegram_agent_status, connect_telegram_agent, connect_telegram_agent_chat, list_telegram_agent_chats",
-      "expected_output": "The owner approves the private connection in Telegram and posts the group command as a group administrator. Only then does the test group appear as connected.",
+      "expected_output": "After the one-time private connection approval when needed, the owner opens the BotNest link, chooses their test group and confirms in Telegram. Telegram sends the confirmation automatically. The test group appears as connected once the bot has permission to receive ordinary messages.",
       "expected_output_url": null
     },
     {

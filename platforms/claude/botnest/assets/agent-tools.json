@@ -526,7 +526,7 @@
   {
     "name": "connect_telegram_agent_chat",
     "title": "Connect a Telegram group",
-    "description": "Request a one-time command. The bot owner must send it from the intended group as a group administrator after informing members. The bot needs access to group messages. Check list_telegram_agent_chats after confirmation.",
+    "description": "Show confirmation_url. The bot owner opens it in Telegram, selects a group they administer, and confirms that BotNest can receive and retain new messages. Telegram sends the confirmation automatically. The link requests basic administrator access if required for ordinary group messages. Check list_telegram_agent_chats after confirmation.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -534,6 +534,10 @@
           "type": "string",
           "format": "uuid",
           "description": "Owned bot UUID returned by list_bots or get_bot_creation_status."
+        },
+        "as_administrator": {
+          "type": "boolean",
+          "description": "Optional fallback for an existing group where Telegram still restricts the bot despite the bot-wide privacy setting. Request basic administrator access in the selected group."
         }
       },
       "required": [
