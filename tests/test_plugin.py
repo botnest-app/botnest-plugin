@@ -239,6 +239,8 @@ class McpBridgeTests(unittest.TestCase):
             "update_telegram_bot": (False, True, True),
             "get_telegram_bot_profile": (False, False, False),
             "update_telegram_bot_profile": (False, True, True),
+            "get_bot_dashboard": (True, False, True),
+            "update_bot_dashboard": (False, True, True),
         }
         for tool in load_json(PLUGIN / "assets" / "agent-tools.json"):
             annotation = tool["annotations"]
