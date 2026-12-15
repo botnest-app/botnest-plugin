@@ -498,3 +498,10 @@ For Slack and Telegram use list_bots, then get_bot_dashboard for the chosen bot 
 - Use update_bot_dashboard with action layout, the latest revision and the full ordered controls array of source id and title pairs. Keep unrelated controls. Removing a control leaves the underlying field intact.
 - To edit an existing setting, use action apply with the latest revision and changes keyed by pinned IDs. Show the proposed changes and ask before applying to the running bot. Set confirm to true only with approval. Block fields publish together. Resolve an active editor or unpublished changes with the owner. Never overwrite a draft or send secrets. For a common schedule destination request channels on read, then use an exact returned ID.
 - To manage a metric use action metric with metric_edit, including metrics.editor.revision, action add, edit or remove, index for existing cards and metric for add or edit. Use the returned sources. Read back the result and verify the workspace.
+
+### Test and live workspaces
+
+Group Slack entries sharing an app_bot_id under one app in conversation. Distinguish each workspace and version_role. Use each workspace's own bot_id for actions. Only offer transfers when get_bot_dashboard returns versions. Use update_bot_dashboard on the destination with a fresh versions.revision and confirm=true for each approved step.
+- version_source pairs matching published graphs with source_bot_id from versions.options. An empty string unlinks them. Neither changes a running flow.
+- For status changes, show the destination, the test release and versions.diff. version_draft prepares a reviewable draft. This keeps local data, the shared schedule channel and pinned values. Other graph edits may be replaced. Never overwrite local drafts or bypass incompatible settings.
+- Read back the draft and verify the workspace. Only for status staged and separate explicit user approval of publication in that workspace use version_publish. A test approval never implies a live publication. Read back the result. If the connection lacks these actions, explain the limitation.

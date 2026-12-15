@@ -60,7 +60,7 @@
                   "properties": {
                     "channels": {
                       "type": "array",
-                      "description": "\u041c\u0430\u0441\u0441\u0438\u0432 slugs \u043a\u0430\u043d\u0430\u043b\u043e\u0432 (\u0411\u0415\u0417 @, \u0442\u043e\u043b\u044c\u043a\u043e username)",
+                      "description": "Массив slugs каналов (БЕЗ @, только username)",
                       "items": {
                         "type": "string"
                       },
@@ -73,14 +73,14 @@
                         "last_posts"
                       ],
                       "default": "since_last",
-                      "description": "\u0420\u0435\u0436\u0438\u043c \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u043f\u043e\u0441\u0442\u043e\u0432"
+                      "description": "Режим получения постов"
                     },
                     "hours": {
                       "type": [
                         "number",
                         "string"
                       ],
-                      "description": "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0447\u0430\u0441\u043e\u0432 \u043d\u0430\u0437\u0430\u0434 (\u0434\u043b\u044f last_hours)",
+                      "description": "Количество часов назад (для last_hours)",
                       "minimum": 0,
                       "default": 24
                     },
@@ -91,7 +91,7 @@
                         "null"
                       ],
                       "default": 10,
-                      "description": "\u041c\u0430\u043a\u0441\u0438\u043c\u0443\u043c \u043f\u043e\u0441\u0442\u043e\u0432"
+                      "description": "Максимум постов"
                     },
                     "output_field": {
                       "type": "string",
@@ -233,18 +233,18 @@
                           "uniqueBy": "id"
                         }
                       },
-                      "description": "\u0418\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0432\u0445\u043e\u0434\u044b \u0438 \u0432\u044b\u0445\u043e\u0434\u044b \u043a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u0430",
+                      "description": "Именованные входы и выходы компонента",
                       "default": {
                         "inputs": [
                           {
                             "id": "in_default",
-                            "name": "\u0412\u0445\u043e\u0434"
+                            "name": "Вход"
                           }
                         ],
                         "outputs": [
                           {
                             "id": "default",
-                            "name": "\u0412\u044b\u0445\u043e\u0434"
+                            "name": "Выход"
                           }
                         ]
                       }
@@ -394,7 +394,7 @@
                           "value": {}
                         }
                       },
-                      "description": "\u041c\u0430\u0441\u0441\u0438\u0432 \u0443\u0441\u043b\u043e\u0432\u0438\u0439 \u0434\u043b\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438",
+                      "description": "Массив условий для проверки",
                       "default": [
                         {
                           "path": "${message.text}",
@@ -625,7 +625,7 @@
                   "properties": {
                     "template": {
                       "type": "string",
-                      "description": "\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u0442\u0435\u043a\u0441\u0442 \u0441 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u0430\u043c\u0438",
+                      "description": "Исходный текст с плейсхолдерами",
                       "default": ""
                     },
                     "algorithm": {
@@ -635,7 +635,7 @@
                         "md5"
                       ],
                       "default": "sha256",
-                      "description": "\u0410\u043b\u0433\u043e\u0440\u0438\u0442\u043c \u0445\u0435\u0448\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f"
+                      "description": "Алгоритм хеширования"
                     },
                     "output_field": {
                       "type": "string",
@@ -697,7 +697,7 @@
                         "period"
                       ],
                       "default": "count",
-                      "description": "\u0420\u0435\u0436\u0438\u043c \u0432\u044b\u0431\u043e\u0440\u043a\u0438: count \u2014 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 N \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439, period \u2014 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434"
+                      "description": "Режим выборки: count — последние N сообщений, period — сообщения за период"
                     },
                     "limit": {
                       "type": [
@@ -708,7 +708,7 @@
                       "default": 20,
                       "minimum": 1,
                       "maximum": 1000,
-                      "description": "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0445 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 (\u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f mode=count)"
+                      "description": "Количество последних сообщений (только для mode=count)"
                     },
                     "period_value": {
                       "type": [
@@ -716,7 +716,7 @@
                         "string"
                       ],
                       "default": 1,
-                      "description": "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0435\u0434\u0438\u043d\u0438\u0446 \u043f\u0435\u0440\u0438\u043e\u0434\u0430 (\u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f mode=period). \u041f\u0440\u0438\u043c\u0435\u0440: 1 = \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 1 \u0441\u0443\u0442\u043a\u0438",
+                      "description": "Количество единиц периода (только для mode=period). Пример: 1 = последние 1 сутки",
                       "minimum": 1
                     },
                     "period_unit": {
@@ -727,7 +727,7 @@
                         "months"
                       ],
                       "default": "days",
-                      "description": "\u0415\u0434\u0438\u043d\u0438\u0446\u0430 \u043f\u0435\u0440\u0438\u043e\u0434\u0430 (\u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f mode=period)"
+                      "description": "Единица периода (только для mode=period)"
                     },
                     "output_field": {
                       "type": "string",
@@ -736,12 +736,12 @@
                     "exclude_bots": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u0442\u044c \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0431\u043e\u0442\u043e\u0432"
+                      "description": "Не включать сообщения ботов"
                     },
                     "exclude_commands": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u0442\u044c \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f-\u043a\u043e\u043c\u0430\u043d\u0434\u044b"
+                      "description": "Не включать сообщения-команды"
                     }
                   }
                 },
@@ -810,13 +810,13 @@
                         "telegram_events",
                         "webhook"
                       ],
-                      "description": "\u0414\u043b\u044f \u0432\u0445\u043e\u0434\u044f\u0449\u0438\u0445 \u0441\u043e\u0431\u044b\u0442\u0438\u0439 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 messaging_events. \u0412\u044b\u0431\u0438\u0440\u0430\u0439\u0442\u0435 \u0441\u0435\u043c\u0430\u043d\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0432\u044b\u0445\u043e\u0434: message/callback/reaction/poll_answer/poll_result/member_update/bot_member_update/join_request. \u0421\u0442\u0430\u0440\u043e\u0435 telegram_events \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u0434\u043b\u044f \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u0438. \u041a\u043e\u043c\u0430\u043d\u0434\u044b \u0438 \u0444\u0438\u043b\u044c\u0442\u0440\u044b \u0437\u0430\u0434\u0430\u044e\u0442\u0441\u044f \u0431\u043b\u043e\u043a\u043e\u043c condition.",
+                      "description": "Для входящих событий используйте messaging_events. Выбирайте семантический выход: message/callback/reaction/poll_answer/poll_result/member_update/bot_member_update/join_request. Старое telegram_events принимается для совместимости. Команды и фильтры задаются блоком condition.",
                       "type": "string",
                       "default": "messaging_events"
                     },
                     "schedule": {
                       "type": "object",
-                      "description": "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f (\u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f trigger_type=schedule). \u041e\u0411\u042f\u0417\u0410\u0422\u0415\u041b\u042c\u041d\u041e \u043f\u0440\u0438 schedule!",
+                      "description": "Настройки расписания (только для trigger_type=schedule). ОБЯЗАТЕЛЬНО при schedule!",
                       "properties": {
                         "mode": {
                           "enum": [
@@ -826,11 +826,11 @@
                             "monthly",
                             "interval"
                           ],
-                          "description": "\u0420\u0435\u0436\u0438\u043c \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f"
+                          "description": "Режим расписания"
                         },
                         "time": {
                           "type": "string",
-                          "description": "\u0412\u0440\u0435\u043c\u044f HH:MM \u0434\u043b\u044f daily/weekly/monthly",
+                          "description": "Время HH:MM для daily/weekly/monthly",
                           "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$(?![\\s\\S])"
                         },
                         "timezone": {
@@ -839,19 +839,19 @@
                         },
                         "day_of_week": {
                           "type": "integer",
-                          "description": "\u0414\u0435\u043d\u044c \u043d\u0435\u0434\u0435\u043b\u0438: 1=\u043f\u043d, 7=\u0432\u0441.",
+                          "description": "День недели: 1=пн, 7=вс.",
                           "minimum": 1,
                           "maximum": 7
                         },
                         "day_of_month": {
                           "type": "integer",
-                          "description": "\u0414\u0435\u043d\u044c \u043c\u0435\u0441\u044f\u0446\u0430 (1-31) \u0434\u043b\u044f monthly",
+                          "description": "День месяца (1-31) для monthly",
                           "minimum": 1,
                           "maximum": 31
                         },
                         "interval_minutes": {
                           "type": "integer",
-                          "description": "\u0418\u043d\u0442\u0435\u0440\u0432\u0430\u043b \u0432 \u043c\u0438\u043d\u0443\u0442\u0430\u0445 \u0434\u043b\u044f interval \u0440\u0435\u0436\u0438\u043c\u0430",
+                          "description": "Интервал в минутах для interval режима",
                           "minimum": 1
                         },
                         "chat_id": {
@@ -860,7 +860,7 @@
                             "integer",
                             "null"
                           ],
-                          "description": "ID \u0447\u0430\u0442\u0430 \u0434\u043b\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438 (\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u0434\u043b\u044f schedule!)"
+                          "description": "ID чата для отправки (обязательно для schedule!)"
                         }
                       }
                     },
@@ -956,7 +956,7 @@
                   "properties": {
                     "service": {
                       "type": "string",
-                      "description": "\u0421\u0442\u0430\u0431\u0438\u043b\u044c\u043d\u044b\u0439 service id \u0438\u0437 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430 OpenConnector",
+                      "description": "Стабильный service id из актуального каталога OpenConnector",
                       "minLength": 1,
                       "pattern": "\\S",
                       "maxLength": 256,
@@ -964,7 +964,7 @@
                     },
                     "connection_id": {
                       "type": "string",
-                      "description": "UUID \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430 \u0431\u043e\u0442\u0430; \u043d\u0435 \u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0441\u0435\u043a\u0440\u0435\u0442\u043e\u043c \u0438 \u043d\u0435 \u0437\u0430\u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u043b\u044c\u043d\u044b\u043c alias",
+                      "description": "UUID подключения владельца бота; не является секретом и не заменяется произвольным alias",
                       "minLength": 1,
                       "pattern": "\\S",
                       "maxLength": 256,
@@ -972,7 +972,7 @@
                     },
                     "action_id": {
                       "type": "string",
-                      "description": "\u041f\u043e\u043b\u043d\u044b\u0439 action id \u0432\u0438\u0434\u0430 <service>.<action> \u0438\u0437 \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430",
+                      "description": "Полный action id вида <service>.<action> из актуального каталога",
                       "minLength": 1,
                       "pattern": "\\S",
                       "maxLength": 256,
@@ -980,7 +980,7 @@
                     },
                     "input": {
                       "type": "object",
-                      "description": "\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u043f\u043e \u0435\u0433\u043e \u0434\u0438\u043d\u0430\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 JSON Schema; \u0441\u0442\u0440\u043e\u043a\u0438 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b",
+                      "description": "Параметры действия по его динамической JSON Schema; строки поддерживают плейсхолдеры",
                       "default": {}
                     },
                     "output_field": {
@@ -1068,7 +1068,7 @@
                   "properties": {
                     "array_source": {
                       "type": "string",
-                      "description": "\u041f\u0443\u0442\u044c \u043a \u043c\u0430\u0441\u0441\u0438\u0432\u0443 ${table_result.rows}",
+                      "description": "Путь к массиву ${table_result.rows}",
                       "minLength": 1,
                       "pattern": "\\S",
                       "default": ""
@@ -1076,7 +1076,7 @@
                     "item_key": {
                       "type": "string",
                       "default": "item",
-                      "description": "\u041a\u043b\u044e\u0447 \u0434\u043b\u044f \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430"
+                      "description": "Ключ для текущего элемента"
                     },
                     "output_field": {
                       "type": "string",
@@ -1140,7 +1140,7 @@
                         "object",
                         "array"
                       ],
-                      "description": "\u041f\u043e\u043b\u0435 \u0441 JSON \u0441\u0442\u0440\u043e\u043a\u043e\u0439 ${llm_output}",
+                      "description": "Поле с JSON строкой ${llm_output}",
                       "default": ""
                     },
                     "output_field": {
@@ -1209,20 +1209,20 @@
                   "properties": {
                     "array_source": {
                       "type": "string",
-                      "description": "\u041f\u0443\u0442\u044c \u043a \u043c\u0430\u0441\u0441\u0438\u0432\u0443 ${table_result.rows}",
+                      "description": "Путь к массиву ${table_result.rows}",
                       "minLength": 1,
                       "pattern": "\\S",
                       "default": ""
                     },
                     "item_template": {
                       "type": "string",
-                      "description": "\u0428\u0430\u0431\u043b\u043e\u043d \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430 ${item.name}",
+                      "description": "Шаблон для каждого элемента ${item.name}",
                       "default": ""
                     },
                     "separator": {
                       "type": "string",
                       "default": "\n",
-                      "description": "\u0420\u0430\u0437\u0434\u0435\u043b\u0438\u0442\u0435\u043b\u044c \u043c\u0435\u0436\u0434\u0443 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430\u043c\u0438"
+                      "description": "Разделитель между элементами"
                     },
                     "output_field": {
                       "type": "string",
@@ -1302,19 +1302,19 @@
                         "openai"
                       ],
                       "default": "openrouter",
-                      "description": "\u041f\u0440\u043e\u0432\u0430\u0439\u0434\u0435\u0440 LLM; \u043e\u0431\u044b\u0447\u043d\u043e \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u0442\u0441\u044f \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u043c credential"
+                      "description": "Провайдер LLM; обычно определяется выбранным credential"
                     },
                     "credential_id": {
                       "type": [
                         "integer",
                         "string"
                       ],
-                      "description": "ID \u043b\u0438\u0447\u043d\u043e\u0433\u043e credential \u0438\u043b\u0438 managed \u0434\u043b\u044f \u043a\u043b\u044e\u0447\u0430 \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0438",
+                      "description": "ID личного credential или managed для ключа подписки",
                       "default": ""
                     },
                     "prompt": {
                       "type": "string",
-                      "description": "\u041f\u0440\u043e\u043c\u043f\u0442 \u0434\u043b\u044f \u043c\u043e\u0434\u0435\u043b\u0438 (\u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b)",
+                      "description": "Промпт для модели (поддерживает плейсхолдеры)",
                       "default": ""
                     },
                     "model": {
@@ -1326,7 +1326,7 @@
                         "gpt-4o-mini"
                       ],
                       "default": "openai/gpt-4o-mini",
-                      "description": "\u041d\u0430\u0434\u0451\u0436\u043d\u044b\u0439 \u0434\u0435\u0448\u0451\u0432\u044b\u0439 default \u2014 openai/gpt-4o-mini. openrouter/free \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0439, \u043d\u043e \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0438 \u043c\u043e\u0436\u0435\u0442 \u043d\u0435 \u0432\u0435\u0440\u043d\u0443\u0442\u044c \u043e\u0442\u0432\u0435\u0442."
+                      "description": "Надёжный дешёвый default — openai/gpt-4o-mini. openrouter/free бесплатный, но экспериментальный и может не вернуть ответ."
                     },
                     "temperature": {
                       "type": [
@@ -1336,7 +1336,7 @@
                       "minimum": 0,
                       "maximum": 2,
                       "default": 0.7,
-                      "description": "\u041a\u0440\u0435\u0430\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u043c\u043e\u0434\u0435\u043b\u0438"
+                      "description": "Креативность модели"
                     },
                     "max_tokens": {
                       "type": [
@@ -1349,7 +1349,7 @@
                     "output_field": {
                       "type": "string",
                       "default": "llm_output",
-                      "description": "\u041a\u043b\u044e\u0447 \u0432 \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u0435 \u0434\u043b\u044f \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430"
+                      "description": "Ключ в контексте для результата"
                     },
                     "system_prompt": {
                       "type": "string",
@@ -1521,11 +1521,11 @@
                         null
                       ],
                       "default": "send",
-                      "description": "\u0420\u0435\u0436\u0438\u043c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f: send \u2014 \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0442\u0435\u043a\u0441\u0442; reply \u2014 \u043e\u0442\u0432\u0435\u0442\u0438\u0442\u044c \u043d\u0430 \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435; edit \u2014 \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435; react \u2014 \u043f\u043e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0440\u0435\u0430\u043a\u0446\u0438\u044e; poll \u2014 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u043f\u0440\u043e\u0441; pin \u2014 \u0437\u0430\u043a\u0440\u0435\u043f\u0438\u0442\u044c; copy \u2014 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0438\u0441\u0445\u043e\u0434\u043d\u043e\u0435 Telegram-\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432 \u0434\u0440\u0443\u0433\u043e\u0439 \u0447\u0430\u0442 \u0431\u0435\u0437 \u0441\u0441\u044b\u043b\u043a\u0438 \u043d\u0430 \u0430\u0432\u0442\u043e\u0440\u0430. \u0414\u043b\u044f \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u043b\u044c\u043d\u043e\u0433\u043e \u0442\u0435\u043a\u0441\u0442\u0430 \u043e\u0431\u044b\u0447\u043d\u043e \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 send. \u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u0439 mode \u0438 \u0441\u0442\u0430\u0440\u044b\u0439 text \u0432\u044b\u043f\u043e\u043b\u043d\u044f\u044e\u0442\u0441\u044f \u043a\u0430\u043a reply."
+                      "description": "Режим действия: send — отправить текст; reply — ответить на конкретное сообщение; edit — изменить сообщение; react — поставить реакцию; poll — создать опрос; pin — закрепить; copy — скопировать исходное Telegram-сообщение в другой чат без ссылки на автора. Для произвольного текста обычно используй send. Отсутствующий mode и старый text выполняются как reply."
                     },
                     "static_text": {
                       "type": "string",
-                      "description": "\u0422\u0435\u043a\u0441\u0442 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f (\u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b)",
+                      "description": "Текст сообщения (поддерживает плейсхолдеры)",
                       "default": ""
                     },
                     "reply_to_message_id": {
@@ -1534,7 +1534,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0434\u043b\u044f reply"
+                      "description": "ID сообщения для reply"
                     },
                     "edit_message_id": {
                       "type": [
@@ -1542,7 +1542,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f"
+                      "description": "ID сообщения для редактирования"
                     },
                     "target_chat_id": {
                       "type": [
@@ -1550,7 +1550,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID \u0447\u0430\u0442\u0430 \u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f (\u0434\u043b\u044f send/edit/react/poll/pin/copy; \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b)"
+                      "description": "ID чата назначения (для send/edit/react/poll/pin/copy; поддерживает плейсхолдеры)"
                     },
                     "source_chat_id": {
                       "type": [
@@ -1559,7 +1559,7 @@
                         "null"
                       ],
                       "default": "${chat.id}",
-                      "description": "\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 Telegram chat_id \u0434\u043b\u044f mode=copy"
+                      "description": "Исходный Telegram chat_id для mode=copy"
                     },
                     "copy_message_id": {
                       "type": [
@@ -1568,12 +1568,12 @@
                         "null"
                       ],
                       "default": "${message.message_id}",
-                      "description": "\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 Telegram message_id \u0434\u043b\u044f mode=copy"
+                      "description": "Исходный Telegram message_id для mode=copy"
                     },
                     "protect_content": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0417\u0430\u043f\u0440\u0435\u0442\u0438\u0442\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u0438 \u0434\u0430\u043b\u044c\u043d\u0435\u0439\u0448\u0443\u044e \u043f\u0435\u0440\u0435\u0441\u044b\u043b\u043a\u0443 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0433\u043e \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f (mode=copy)"
+                      "description": "Запретить сохранение и дальнейшую пересылку скопированного сообщения (mode=copy)"
                     },
                     "pin_message_id": {
                       "type": [
@@ -1582,12 +1582,12 @@
                         "null"
                       ],
                       "default": "${message.message_id}",
-                      "description": "Telegram message_id \u0434\u043b\u044f mode=pin"
+                      "description": "Telegram message_id для mode=pin"
                     },
                     "pin_disable_notification": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0417\u0430\u043a\u0440\u0435\u043f\u0438\u0442\u044c \u0431\u0435\u0437 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f (mode=pin)"
+                      "description": "Закрепить без уведомления (mode=pin)"
                     },
                     "parse_mode": {
                       "type": [
@@ -1600,15 +1600,15 @@
                         null
                       ],
                       "default": "HTML",
-                      "description": "\u0424\u043e\u0440\u043c\u0430\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0442\u0435\u043a\u0441\u0442\u0430; runtime \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 Telegram HTML"
+                      "description": "Форматирование текста; runtime использует Telegram HTML"
                     },
                     "poll_question": {
                       "type": "string",
-                      "description": "\u0412\u043e\u043f\u0440\u043e\u0441 \u043e\u043f\u0440\u043e\u0441\u0430 (mode=poll, \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b)"
+                      "description": "Вопрос опроса (mode=poll, поддерживает плейсхолдеры)"
                     },
                     "poll_options": {
                       "type": "array",
-                      "description": "\u0421\u0442\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b \u043e\u0442\u0432\u0435\u0442\u0430 \u0434\u043b\u044f \u043e\u043f\u0440\u043e\u0441\u0430 (mode=poll, 1-12 \u0441\u0442\u0440\u043e\u043a \u043f\u043e 1-100 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432)",
+                      "description": "Статические варианты ответа для опроса (mode=poll, 1-12 строк по 1-100 символов)",
                       "items": {
                         "type": "string"
                       }
@@ -1616,20 +1616,20 @@
                     "poll_options_list_enabled": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0413\u0435\u043d\u0435\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b \u043e\u043f\u0440\u043e\u0441\u0430 \u0438\u0437 \u0441\u043f\u0438\u0441\u043a\u0430 (mode=poll)"
+                      "description": "Генерировать варианты опроса из списка (mode=poll)"
                     },
                     "poll_options_source": {
                       "type": "string",
-                      "description": "\u041f\u0443\u0442\u044c \u043a \u043c\u0430\u0441\u0441\u0438\u0432\u0443 \u0434\u043b\u044f \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u043e\u0432 \u043e\u043f\u0440\u043e\u0441\u0430 (mode=poll), \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 ${table_result.rows}"
+                      "description": "Путь к массиву для вариантов опроса (mode=poll), например ${table_result.rows}"
                     },
                     "poll_options_template": {
                       "type": "string",
-                      "description": "\u0428\u0430\u0431\u043b\u043e\u043d \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u0430 \u0438\u0437 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430 \u0441\u043f\u0438\u0441\u043a\u0430 (mode=poll), \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 ${item.name}"
+                      "description": "Шаблон варианта из элемента списка (mode=poll), например ${item.name}"
                     },
                     "poll_is_anonymous": {
                       "type": "boolean",
                       "default": true,
-                      "description": "\u0410\u043d\u043e\u043d\u0438\u043c\u043d\u044b\u0439 \u043e\u043f\u0440\u043e\u0441 (mode=poll)"
+                      "description": "Анонимный опрос (mode=poll)"
                     },
                     "poll_type": {
                       "type": "string",
@@ -1638,38 +1638,38 @@
                         "quiz"
                       ],
                       "default": "regular",
-                      "description": "\u0422\u0438\u043f \u043e\u043f\u0440\u043e\u0441\u0430 (mode=poll)"
+                      "description": "Тип опроса (mode=poll)"
                     },
                     "poll_allows_multiple": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044c \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u0432\u044b\u0431\u043e\u0440 \u0432 \u043e\u043f\u0440\u043e\u0441\u0435 (mode=poll)"
+                      "description": "Разрешить множественный выбор в опросе (mode=poll)"
                     },
                     "poll_allows_revoting": {
                       "type": "boolean",
-                      "description": "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044c \u043c\u0435\u043d\u044f\u0442\u044c \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0435 \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b"
+                      "description": "Разрешить менять выбранные варианты"
                     },
                     "poll_shuffle_options": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041f\u0435\u0440\u0435\u043c\u0435\u0448\u0430\u0442\u044c \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b \u043e\u0442\u0432\u0435\u0442\u0430 \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0430"
+                      "description": "Перемешать варианты ответа для каждого участника"
                     },
                     "poll_allow_adding_options": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044c \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0430\u043c \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0442\u044c \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b; \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u043d\u0435\u0430\u043d\u043e\u043d\u0438\u043c\u043d\u043e\u0433\u043e \u043e\u0431\u044b\u0447\u043d\u043e\u0433\u043e \u043e\u043f\u0440\u043e\u0441\u0430"
+                      "description": "Разрешить участникам добавлять варианты; только для неанонимного обычного опроса"
                     },
                     "poll_hide_results_until_closes": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041d\u0435 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u0434\u043e \u0437\u0430\u043a\u0440\u044b\u0442\u0438\u044f \u043e\u043f\u0440\u043e\u0441\u0430"
+                      "description": "Не показывать результаты до закрытия опроса"
                     },
                     "poll_correct_option_ids": {
                       "type": [
                         "array",
                         "string"
                       ],
-                      "description": "\u041e\u0442\u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0438\u043d\u0434\u0435\u043a\u0441\u044b \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u044b\u0445 \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u043e\u0432 \u0441 0; \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b \u0434\u043b\u044f quiz",
+                      "description": "Отсортированные индексы правильных вариантов с 0; обязательны для quiz",
                       "items": {
                         "type": "integer",
                         "minimum": 0,
@@ -1678,7 +1678,7 @@
                     },
                     "poll_explanation": {
                       "type": "string",
-                      "description": "\u041f\u043e\u044f\u0441\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e\u0433\u043e \u043e\u0442\u0432\u0435\u0442\u0430 \u0432 quiz"
+                      "description": "Пояснение неправильного ответа в quiz"
                     },
                     "poll_open_period": {
                       "type": [
@@ -1688,7 +1688,7 @@
                       ],
                       "minimum": 5,
                       "maximum": 2628000,
-                      "description": "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0441\u0435\u043a\u0443\u043d\u0434 \u043e\u043f\u0440\u043e\u0441 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043e\u0442\u043a\u0440\u044b\u0442\u044b\u043c; \u043d\u0435\u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e \u0441 poll_close_date"
+                      "description": "Сколько секунд опрос остаётся открытым; несовместимо с poll_close_date"
                     },
                     "poll_close_date": {
                       "type": [
@@ -1696,43 +1696,43 @@
                         "string",
                         "null"
                       ],
-                      "description": "Unix timestamp \u0437\u0430\u043a\u0440\u044b\u0442\u0438\u044f; \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u043d\u0430 5-2628000 \u0441\u0435\u043a\u0443\u043d\u0434 \u0432 \u0431\u0443\u0434\u0443\u0449\u0435\u043c"
+                      "description": "Unix timestamp закрытия; должен быть на 5-2628000 секунд в будущем"
                     },
                     "poll_is_closed": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043e\u043f\u0440\u043e\u0441 \u0443\u0436\u0435 \u0437\u0430\u043a\u0440\u044b\u0442\u044b\u043c, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 \u0434\u043b\u044f \u043f\u0440\u0435\u0434\u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440\u0430"
+                      "description": "Отправить опрос уже закрытым, например для предпросмотра"
                     },
                     "poll_description": {
                       "type": "string",
                       "maxLength": 1024,
-                      "description": "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043e\u043f\u0440\u043e\u0441\u0430"
+                      "description": "Описание опроса"
                     },
                     "poll_members_only": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044c \u0433\u043e\u043b\u043e\u0441\u043e\u0432\u0430\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0430\u043c \u043a\u0430\u043d\u0430\u043b\u0430 \u0441\u0442\u0430\u0440\u0448\u0435 24 \u0447\u0430\u0441\u043e\u0432"
+                      "description": "Разрешить голосовать только участникам канала старше 24 часов"
                     },
                     "poll_country_codes": {
                       "type": [
                         "array",
                         "string"
                       ],
-                      "description": "\u0414\u043e 12 \u0434\u0432\u0443\u0445\u0431\u0443\u043a\u0432\u0435\u043d\u043d\u044b\u0445 \u043a\u043e\u0434\u043e\u0432 \u0441\u0442\u0440\u0430\u043d; \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u0435 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u043a\u0430\u043d\u0430\u043b\u043e\u0432"
+                      "description": "До 12 двухбуквенных кодов стран; ограничение доступно только для каналов"
                     },
                     "poll_disable_notification": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043e\u043f\u0440\u043e\u0441 \u0431\u0435\u0437 \u0437\u0432\u0443\u043a\u0430"
+                      "description": "Отправить опрос без звука"
                     },
                     "poll_protect_content": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0417\u0430\u043f\u0440\u0435\u0442\u0438\u0442\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0435\u0441\u044b\u043b\u043a\u0443 \u043e\u043f\u0440\u043e\u0441\u0430"
+                      "description": "Запретить сохранение и пересылку опроса"
                     },
                     "reaction_emoji": {
                       "type": "string",
-                      "description": "Emoji \u0434\u043b\u044f \u0440\u0435\u0430\u043a\u0446\u0438\u0438 (mode=react; \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 ${reaction.new_emoji})"
+                      "description": "Emoji для реакции (mode=react; поддерживает плейсхолдеры, например ${reaction.new_emoji})"
                     },
                     "reaction_message_id": {
                       "type": [
@@ -1741,16 +1741,16 @@
                         "null"
                       ],
                       "default": "${message.message_id}",
-                      "description": "Telegram message_id \u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f \u0434\u043b\u044f mode=react; \u043c\u043e\u0436\u0435\u0442 \u0443\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u043d\u0430 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432 target_chat_id"
+                      "description": "Telegram message_id назначения для mode=react; может указывать на сообщение в target_chat_id"
                     },
                     "remove_reaction": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u0440\u0430\u043d\u0435\u0435 \u043f\u043e\u0441\u0442\u0430\u0432\u043b\u0435\u043d\u043d\u0443\u044e \u0431\u043e\u0442\u043e\u043c \u0440\u0435\u0430\u043a\u0446\u0438\u044e \u0432\u043c\u0435\u0441\u0442\u043e \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438 \u043d\u043e\u0432\u043e\u0439 (mode=react)"
+                      "description": "Удалить ранее поставленную ботом реакцию вместо установки новой (mode=react)"
                     },
                     "buttons": {
                       "type": "array",
-                      "description": "\u041a\u043d\u043e\u043f\u043a\u0438 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f; \u0441\u043f\u043e\u0441\u043e\u0431 \u0440\u0430\u0437\u043c\u0435\u0449\u0435\u043d\u0438\u044f \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u0442\u0441\u044f \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u043c \u043c\u0435\u0441\u0441\u0435\u043d\u0434\u0436\u0435\u0440\u043e\u043c",
+                      "description": "Кнопки сообщения; способ размещения определяется выбранным мессенджером",
                       "items": {
                         "type": "array",
                         "items": {
@@ -1760,7 +1760,7 @@
                               "type": "string",
                               "minLength": 1,
                               "pattern": "\\S",
-                              "description": "\u0422\u0435\u043a\u0441\u0442 \u043a\u043d\u043e\u043f\u043a\u0438"
+                              "description": "Текст кнопки"
                             },
                             "type": {
                               "enum": [
@@ -1773,7 +1773,7 @@
                               "type": "string",
                               "minLength": 1,
                               "pattern": "\\S",
-                              "description": "\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u043d\u0430\u0436\u0430\u0442\u0438\u044f \u0438\u043b\u0438 URL"
+                              "description": "Значение нажатия или URL"
                             }
                           },
                           "required": [
@@ -1787,21 +1787,21 @@
                     "buttons_list_enabled": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u0413\u0435\u043d\u0435\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u043d\u043e\u043f\u043a\u0438 \u0438\u0437 \u0441\u043f\u0438\u0441\u043a\u0430"
+                      "description": "Генерировать кнопки из списка"
                     },
                     "buttons_list_source": {
                       "type": "string",
-                      "description": "\u041f\u0443\u0442\u044c \u043a \u043c\u0430\u0441\u0441\u0438\u0432\u0443 \u0434\u043b\u044f \u043a\u043d\u043e\u043f\u043e\u043a ${table_result.rows}",
+                      "description": "Путь к массиву для кнопок ${table_result.rows}",
                       "default": ""
                     },
                     "buttons_list_text_template": {
                       "type": "string",
-                      "description": "\u0428\u0430\u0431\u043b\u043e\u043d \u0442\u0435\u043a\u0441\u0442\u0430 \u043a\u043d\u043e\u043f\u043a\u0438 ${item.name}",
+                      "description": "Шаблон текста кнопки ${item.name}",
                       "default": ""
                     },
                     "buttons_list_value_template": {
                       "type": "string",
-                      "description": "\u0428\u0430\u0431\u043b\u043e\u043d callback_data ${item.id}",
+                      "description": "Шаблон callback_data ${item.id}",
                       "default": ""
                     },
                     "buttons_list_type": {
@@ -1993,7 +1993,7 @@
                         "increment",
                         "decrement"
                       ],
-                      "description": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u043d\u0430\u0434 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u043e\u043c",
+                      "description": "Операция над параметром",
                       "default": "set"
                     },
                     "scope": {
@@ -2002,7 +2002,7 @@
                         "flow",
                         "chat"
                       ],
-                      "description": "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430",
+                      "description": "Уровень параметра",
                       "default": "bot"
                     },
                     "value_type": {
@@ -2013,11 +2013,11 @@
                         "date"
                       ],
                       "default": "string",
-                      "description": "\u0422\u0438\u043f \u0445\u0440\u0430\u043d\u0438\u043c\u043e\u0433\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f"
+                      "description": "Тип хранимого значения"
                     },
                     "name": {
                       "type": "string",
-                      "description": "\u0418\u043c\u044f \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430",
+                      "description": "Имя параметра",
                       "minLength": 1,
                       "pattern": "\\S",
                       "maxLength": 128,
@@ -2033,7 +2033,7 @@
                         "number",
                         "null"
                       ],
-                      "description": "\u0428\u0430\u0433 \u0434\u043b\u044f increment/decrement; \u0435\u0441\u043b\u0438 \u043d\u0435 \u0437\u0430\u0434\u0430\u043d, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f value"
+                      "description": "Шаг для increment/decrement; если не задан, используется value"
                     },
                     "output_field": {
                       "type": "string",
@@ -2093,7 +2093,7 @@
                   "properties": {
                     "template": {
                       "type": "string",
-                      "description": "\u0428\u0430\u0431\u043b\u043e\u043d \u0442\u0435\u043a\u0441\u0442\u0430 (\u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b)",
+                      "description": "Шаблон текста (поддерживает плейсхолдеры)",
                       "default": ""
                     },
                     "output_field": {
@@ -2216,7 +2216,7 @@
                   "properties": {
                     "array_source": {
                       "type": "string",
-                      "description": "\u041f\u0443\u0442\u044c \u043a \u043c\u0430\u0441\u0441\u0438\u0432\u0443 (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 chat_history \u0438\u043b\u0438 table_result.rows)",
+                      "description": "Путь к массиву (например chat_history или table_result.rows)",
                       "minLength": 1,
                       "pattern": "\\S",
                       "default": ""
@@ -2224,7 +2224,7 @@
                     "output_field": {
                       "type": "string",
                       "default": "random_item",
-                      "description": "\u041a\u043b\u044e\u0447 \u0432 \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u0435 \u0434\u043b\u044f \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u0433\u043e \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430"
+                      "description": "Ключ в контексте для выбранного элемента"
                     }
                   }
                 },
@@ -2284,7 +2284,7 @@
                         "cancel_all"
                       ],
                       "default": "schedule",
-                      "description": "schedule \u2014 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435; list \u2014 \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f; cancel \u2014 \u043e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u043e\u0434\u043d\u043e \u043f\u043e reminder_id; cancel_all \u2014 \u043e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u0432\u0441\u0435 \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f."
+                      "description": "schedule — создать уведомление; list — получить будущие напоминания текущего пользователя; cancel — отменить одно по reminder_id; cancel_all — отменить все будущие напоминания текущего пользователя."
                     },
                     "remind_at": {
                       "type": [
@@ -2292,13 +2292,13 @@
                         "integer",
                         "null"
                       ],
-                      "description": "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f \u0432 ISO-8601 \u0438\u043b\u0438 Unix timestamp; \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b. \u041d\u0430\u0438\u0432\u043d\u0430\u044f \u0434\u0430\u0442\u0430 \u0442\u0440\u0430\u043a\u0442\u0443\u0435\u0442\u0441\u044f \u0432 timezone, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 ${meeting.starts_at}.",
+                      "description": "Дата и время в ISO-8601 или Unix timestamp; поддерживает плейсхолдеры. Наивная дата трактуется в timezone, например ${meeting.starts_at}.",
                       "default": ""
                     },
                     "timezone": {
                       "type": "string",
                       "default": "UTC",
-                      "description": "IANA timezone, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 Europe/Moscow. \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043a\u043e\u0433\u0434\u0430 remind_at \u043d\u0435 \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u043c\u0435\u0449\u0435\u043d\u0438\u0435."
+                      "description": "IANA timezone, например Europe/Moscow. Используется только когда remind_at не содержит смещение."
                     },
                     "target_chat_id": {
                       "type": [
@@ -2307,7 +2307,7 @@
                         "null"
                       ],
                       "default": "${chat.id}",
-                      "description": "\u0427\u0430\u0442 \u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f. \u041c\u043e\u0436\u043d\u043e \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u0442\u0435\u043a\u0443\u0449\u0438\u0439 \u0447\u0430\u0442, ${callback.from_user_id} \u0434\u043b\u044f \u043b\u0438\u0447\u043d\u043e\u0433\u043e \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f \u0438\u043b\u0438 \u0434\u0440\u0443\u0433\u043e\u0439 \u0443\u0436\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0439 \u0447\u0430\u0442 \u044d\u0442\u043e\u0433\u043e \u0431\u043e\u0442\u0430."
+                      "description": "Чат назначения. Можно использовать текущий чат, ${callback.from_user_id} для личного напоминания или другой уже разрешённый чат этого бота."
                     },
                     "message_thread_id": {
                       "type": [
@@ -2315,12 +2315,12 @@
                         "integer",
                         "null"
                       ],
-                      "description": "\u041d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439 ID \u0442\u0435\u043c\u044b \u0444\u043e\u0440\u0443\u043c\u0430 Telegram.",
+                      "description": "Необязательный ID темы форума Telegram.",
                       "default": ""
                     },
                     "text": {
                       "type": "string",
-                      "description": "\u0422\u0435\u043a\u0441\u0442 \u0431\u0443\u0434\u0443\u0449\u0435\u0433\u043e \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f, \u0434\u043e 4096 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432. \u041f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b \u0432\u044b\u0447\u0438\u0441\u043b\u044f\u044e\u0442\u0441\u044f \u043f\u0440\u0438 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u0438 \u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0437\u0430\u0434\u0430\u0447\u0435\u0439.",
+                      "description": "Текст будущего уведомления, до 4096 символов. Плейсхолдеры вычисляются при создании и сохраняются вместе с задачей.",
                       "default": ""
                     },
                     "parse_mode": {
@@ -2333,12 +2333,12 @@
                     "disable_notification": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0431\u0435\u0437 \u0437\u0432\u0443\u043a\u0430."
+                      "description": "Отправить без звука."
                     },
                     "disable_web_page_preview": {
                       "type": "boolean",
                       "default": false,
-                      "description": "\u041d\u0435 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u043f\u0440\u0435\u0432\u044c\u044e \u0441\u0441\u044b\u043b\u043e\u043a."
+                      "description": "Не показывать превью ссылок."
                     },
                     "reminder_id": {
                       "type": [
@@ -2346,12 +2346,12 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID \u0438\u0437 ${<output_field>.reminder.id} \u0438\u043b\u0438 \u0441\u043f\u0438\u0441\u043a\u0430 \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u0439; \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u0435\u043d \u0434\u043b\u044f cancel.",
+                      "description": "ID из ${<output_field>.reminder.id} или списка напоминаний; обязателен для cancel.",
                       "default": ""
                     },
                     "idempotency_key": {
                       "type": "string",
-                      "description": "\u041d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u043a\u043b\u044e\u0447 \u0437\u0430\u0449\u0438\u0442\u044b \u043e\u0442 \u043f\u043e\u0432\u0442\u043e\u0440\u043d\u043e\u0433\u043e \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u044f. \u0412\u043a\u043b\u044e\u0447\u0430\u0439\u0442\u0435 ID \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f/\u0441\u043e\u0431\u044b\u0442\u0438\u044f; \u0434\u043b\u044f Telegram callback runtime \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 callback.id.",
+                      "description": "Необязательный ключ защиты от повторного создания. Включайте ID пользователя/события; для Telegram callback runtime автоматически использует callback.id.",
                       "default": ""
                     },
                     "output_field": {
@@ -2469,7 +2469,7 @@
                         "select",
                         "get"
                       ],
-                      "description": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u043d\u0430\u0434 \u0442\u0430\u0431\u043b\u0438\u0446\u0435\u0439",
+                      "description": "Операция над таблицей",
                       "default": "select"
                     },
                     "scope": {
@@ -2480,11 +2480,11 @@
                         "chat"
                       ],
                       "default": "bot",
-                      "description": "bot \u2014 \u043e\u0431\u0449\u0430\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u0430 \u0434\u043b\u044f \u0432\u0441\u0435\u0445 \u0447\u0430\u0442\u043e\u0432; flow \u2014 \u0434\u043b\u044f \u043e\u0434\u043d\u043e\u0439 \u0441\u0445\u0435\u043c\u044b; chat \u2014 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u0447\u0430\u0442\u0430"
+                      "description": "bot — общая таблица для всех чатов; flow — для одной схемы; chat — отдельная для каждого чата"
                     },
                     "name": {
                       "type": "string",
-                      "description": "\u0418\u043c\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u044b, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 roulette_members",
+                      "description": "Имя таблицы, например roulette_members",
                       "minLength": 1,
                       "pattern": "\\S",
                       "maxLength": 128,
@@ -2492,13 +2492,13 @@
                     },
                     "filters": {
                       "type": "array",
-                      "description": "\u0424\u0438\u043b\u044c\u0442\u0440\u044b \u0434\u043b\u044f select/update/upsert/delete",
+                      "description": "Фильтры для select/update/upsert/delete",
                       "items": {
                         "type": "object",
                         "properties": {
                           "field": {
                             "type": "string",
-                            "description": "\u0418\u043c\u044f \u043a\u043e\u043b\u043e\u043d\u043a\u0438"
+                            "description": "Имя колонки"
                           },
                           "operator": {
                             "enum": [
@@ -2511,7 +2511,7 @@
                               "contains",
                               "exists"
                             ],
-                            "description": "\u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f"
+                            "description": "Оператор сравнения"
                           },
                           "value": {},
                           "id": {
@@ -2533,7 +2533,7 @@
                     },
                     "values": {
                       "type": "array",
-                      "description": "\u041a\u043e\u043b\u043e\u043d\u043a\u0438 \u0438 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f \u0434\u043b\u044f insert/update/upsert (\u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u044b)",
+                      "description": "Колонки и значения для insert/update/upsert (поддерживают плейсхолдеры)",
                       "items": {
                         "type": "object",
                         "properties": {
@@ -2563,7 +2563,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID \u0441\u0442\u0440\u043e\u043a\u0438 \u0434\u043b\u044f mode=get",
+                      "description": "ID строки для mode=get",
                       "default": ""
                     },
                     "limit": {
@@ -2573,11 +2573,11 @@
                         "null"
                       ],
                       "default": 20,
-                      "description": "\u041b\u0438\u043c\u0438\u0442 \u0434\u043b\u044f select"
+                      "description": "Лимит для select"
                     },
                     "sort_field": {
                       "type": "string",
-                      "description": "\u041a\u043e\u043b\u043e\u043d\u043a\u0430 \u0434\u043b\u044f \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0438",
+                      "description": "Колонка для сортировки",
                       "default": "created_at"
                     },
                     "sort_order": {
@@ -2663,7 +2663,7 @@
                         "get_member_count",
                         "leave_chat"
                       ],
-                      "description": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u043d\u0430\u0434 \u0432\u0441\u0435\u043c \u0447\u0430\u0442\u043e\u043c. \u0414\u043b\u044f \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0433\u043e lockdown \u0432\u044b\u043f\u043e\u043b\u043d\u0438\u0442\u0435 set_permissions=none, \u0437\u0430\u0442\u0435\u043c \u0447\u0435\u0440\u0435\u0437 delay/schedule \u0432\u0435\u0440\u043d\u0438\u0442\u0435 preset=all \u0438\u043b\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d\u043d\u044b\u0435 custom-\u043f\u0440\u0430\u0432\u0430.",
+                      "description": "Операция над всем чатом. Для временного lockdown выполните set_permissions=none, затем через delay/schedule верните preset=all или сохранённые custom-права.",
                       "default": "set_permissions"
                     },
                     "chat_id": {
@@ -2673,7 +2673,7 @@
                         "null"
                       ],
                       "default": "${chat.id}",
-                      "description": "ID \u0438\u043b\u0438 @username \u0446\u0435\u043b\u0435\u0432\u043e\u0433\u043e \u0447\u0430\u0442\u0430"
+                      "description": "ID или @username целевого чата"
                     },
                     "permissions_preset": {
                       "enum": [
@@ -2682,7 +2682,7 @@
                         "custom"
                       ],
                       "default": "none",
-                      "description": "\u041d\u0430\u0431\u043e\u0440 \u043e\u0431\u0449\u0438\u0445 \u043f\u0440\u0430\u0432 \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u0432 \u0434\u043b\u044f set_permissions"
+                      "description": "Набор общих прав участников для set_permissions"
                     },
                     "use_independent_chat_permissions": {
                       "default": true,
@@ -2873,15 +2873,15 @@
                     },
                     "name": {
                       "type": "string",
-                      "description": "\u0418\u043c\u044f \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0439 \u0441\u0441\u044b\u043b\u043a\u0438 (0-32) \u0438\u043b\u0438 \u043f\u043e\u0434\u043f\u0438\u0441\u043d\u043e\u0439 \u0441\u0441\u044b\u043b\u043a\u0438"
+                      "description": "Имя дополнительной ссылки (0-32) или подписной ссылки"
                     },
                     "invite_link": {
                       "type": "string",
-                      "description": "\u0421\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f edit/revoke"
+                      "description": "Ссылка для edit/revoke"
                     },
                     "expire_date": {
                       "type": "string",
-                      "description": "Unix timestamp \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0441\u0441\u044b\u043b\u043a\u0438"
+                      "description": "Unix timestamp окончания действия ссылки"
                     },
                     "member_limit": {
                       "anyOf": [
@@ -2907,7 +2907,7 @@
                       ]
                     },
                     "subscription_period": {
-                      "description": "\u0421\u0435\u0439\u0447\u0430\u0441 Telegram \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 \u0442\u043e\u043b\u044c\u043a\u043e 2592000 \u0441\u0435\u043a\u0443\u043d\u0434 (30 \u0434\u043d\u0435\u0439)",
+                      "description": "Сейчас Telegram принимает только 2592000 секунд (30 дней)",
                       "default": 2592000,
                       "anyOf": [
                         {
@@ -2919,7 +2919,7 @@
                       ]
                     },
                     "subscription_price": {
-                      "description": "\u0426\u0435\u043d\u0430 \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0438 \u0432 Telegram Stars",
+                      "description": "Цена подписки в Telegram Stars",
                       "anyOf": [
                         {
                           "type": "integer",
@@ -2933,11 +2933,11 @@
                     },
                     "title": {
                       "type": "string",
-                      "description": "\u041d\u043e\u0432\u043e\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0447\u0430\u0442\u0430, 1-128 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432"
+                      "description": "Новое название чата, 1-128 символов"
                     },
                     "description": {
                       "type": "string",
-                      "description": "\u041d\u043e\u0432\u043e\u0435 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435, 0-255 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432; \u043f\u0443\u0441\u0442\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 \u043e\u0447\u0438\u0449\u0430\u0435\u0442"
+                      "description": "Новое описание, 0-255 символов; пустая строка очищает"
                     },
                     "photo_file_id": {
                       "type": [
@@ -2946,14 +2946,14 @@
                         "null"
                       ],
                       "default": "${message.photo_file_id}",
-                      "description": "Telegram file_id \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438; runtime \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e \u0441\u043a\u0430\u0447\u0438\u0432\u0430\u0435\u0442 \u0435\u0451 \u0447\u0435\u0440\u0435\u0437 Telegram \u0438 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442 \u043a\u0430\u043a InputFile"
+                      "description": "Telegram file_id фотографии; runtime безопасно скачивает её через Telegram и загружает как InputFile"
                     },
                     "sticker_set_name": {
                       "type": "string",
-                      "description": "\u0418\u043c\u044f \u043d\u0430\u0431\u043e\u0440\u0430 \u0441\u0442\u0438\u043a\u0435\u0440\u043e\u0432 \u0434\u043b\u044f supergroup"
+                      "description": "Имя набора стикеров для supergroup"
                     },
                     "return_bots": {
-                      "description": "\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0431\u043e\u0442\u043e\u0432 \u0432 get_administrators",
+                      "description": "Включить ботов в get_administrators",
                       "default": false,
                       "anyOf": [
                         {
@@ -3039,7 +3039,7 @@
                         "get_member",
                         "get_user_boosts"
                       ],
-                      "description": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0441 \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u043c \u0438\u043b\u0438 \u0437\u0430\u044f\u0432\u043a\u043e\u0439. ban \u0443\u0434\u0430\u043b\u044f\u0435\u0442 \u0438 \u0437\u0430\u043f\u0440\u0435\u0449\u0430\u0435\u0442 \u043f\u043e\u0432\u0442\u043e\u0440\u043d\u044b\u0439 \u0432\u0445\u043e\u0434; kick \u0438\u0441\u043a\u043b\u044e\u0447\u0430\u0435\u0442, \u043d\u043e \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u0432\u043e\u0439\u0442\u0438 \u0441\u043d\u043e\u0432\u0430; restrict \u043c\u0435\u043d\u044f\u0435\u0442 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u0430\u0432\u0430; demote \u0441\u043d\u0438\u043c\u0430\u0435\u0442 \u0432\u0441\u0435 \u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0441\u043a\u0438\u0435 \u043f\u0440\u0430\u0432\u0430.",
+                      "description": "Операция с участником или заявкой. ban удаляет и запрещает повторный вход; kick исключает, но разрешает войти снова; restrict меняет отдельные права; demote снимает все администраторские права.",
                       "default": "restrict"
                     },
                     "chat_id": {
@@ -3049,7 +3049,7 @@
                         "null"
                       ],
                       "default": "${chat.id}",
-                      "description": "ID \u0438\u043b\u0438 @username \u0446\u0435\u043b\u0435\u0432\u043e\u0433\u043e \u0447\u0430\u0442\u0430"
+                      "description": "ID или @username целевого чата"
                     },
                     "user_id": {
                       "type": [
@@ -3058,7 +3058,7 @@
                         "null"
                       ],
                       "default": "${message.from_user_id}",
-                      "description": "Telegram user_id; \u0434\u043b\u044f join_request \u043e\u0431\u044b\u0447\u043d\u043e ${join_request.user_id}"
+                      "description": "Telegram user_id; для join_request обычно ${join_request.user_id}"
                     },
                     "sender_chat_id": {
                       "type": [
@@ -3066,10 +3066,10 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID \u043a\u0430\u043d\u0430\u043b\u0430-\u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u0435\u043b\u044f \u0434\u043b\u044f ban_sender_chat/unban_sender_chat"
+                      "description": "ID канала-отправителя для ban_sender_chat/unban_sender_chat"
                     },
                     "duration_seconds": {
-                      "description": "\u0421\u0440\u043e\u043a ban/restrict \u043e\u0442 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f: 0 \u043d\u0430\u0432\u0441\u0435\u0433\u0434\u0430, \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0439 \u0441\u0440\u043e\u043a Telegram \u2014 \u043e\u0442 30 \u0441\u0435\u043a\u0443\u043d\u0434 \u0434\u043e 366 \u0434\u043d\u0435\u0439",
+                      "description": "Срок ban/restrict от момента выполнения: 0 навсегда, временный срок Telegram — от 30 секунд до 366 дней",
                       "default": 0,
                       "anyOf": [
                         {
@@ -3084,10 +3084,10 @@
                     },
                     "until_date": {
                       "type": "string",
-                      "description": "\u0410\u0431\u0441\u043e\u043b\u044e\u0442\u043d\u044b\u0439 Unix timestamp \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f ban/restrict; duration_seconds \u0438\u043c\u0435\u0435\u0442 \u043f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442"
+                      "description": "Абсолютный Unix timestamp окончания ban/restrict; duration_seconds имеет приоритет"
                     },
                     "revoke_messages": {
-                      "description": "\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0438\u0441\u043a\u043b\u044e\u0447\u0430\u0435\u043c\u043e\u0433\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f (ban)",
+                      "description": "Удалить доступные сообщения исключаемого пользователя (ban)",
                       "default": false,
                       "anyOf": [
                         {
@@ -3099,7 +3099,7 @@
                       ]
                     },
                     "only_if_banned": {
-                      "description": "\u041f\u0440\u0438 unban \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0434\u0435\u043b\u0430\u0442\u044c, \u0435\u0441\u043b\u0438 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043d\u0435 \u0437\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d",
+                      "description": "При unban ничего не делать, если пользователь не заблокирован",
                       "default": true,
                       "anyOf": [
                         {
@@ -3117,10 +3117,10 @@
                         "custom"
                       ],
                       "default": "none",
-                      "description": "none \u2014 \u0437\u0430\u043f\u0440\u0435\u0442\u0438\u0442\u044c \u0432\u0441\u0451 (mute); all \u2014 \u0441\u043d\u044f\u0442\u044c \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f; custom \u2014 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u0444\u043b\u0430\u0433\u0438 can_* \u043d\u0438\u0436\u0435"
+                      "description": "none — запретить всё (mute); all — снять ограничения; custom — использовать флаги can_* ниже"
                     },
                     "use_independent_chat_permissions": {
-                      "description": "\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0442\u044c \u043a\u0430\u0436\u0434\u044b\u043c \u0432\u0438\u0434\u043e\u043c \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e",
+                      "description": "Управлять каждым видом сообщений независимо",
                       "default": true,
                       "anyOf": [
                         {
@@ -3220,7 +3220,7 @@
                       ]
                     },
                     "can_send_other_messages": {
-                      "description": "\u0410\u043d\u0438\u043c\u0430\u0446\u0438\u0438, \u0438\u0433\u0440\u044b, \u0441\u0442\u0438\u043a\u0435\u0440\u044b \u0438 inline-\u0431\u043e\u0442\u044b",
+                      "description": "Анимации, игры, стикеры и inline-боты",
                       "default": false,
                       "anyOf": [
                         {
@@ -3309,7 +3309,7 @@
                       ]
                     },
                     "is_anonymous": {
-                      "description": "\u0421\u043a\u0440\u044b\u0442\u044c \u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430 (promote)",
+                      "description": "Скрыть администратора (promote)",
                       "default": false,
                       "anyOf": [
                         {
@@ -3465,11 +3465,11 @@
                     },
                     "custom_title": {
                       "type": "string",
-                      "description": "\u0422\u0438\u0442\u0443\u043b \u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430, 0-16 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432 \u0431\u0435\u0437 emoji"
+                      "description": "Титул администратора, 0-16 символов без emoji"
                     },
                     "tag": {
                       "type": "string",
-                      "description": "\u0422\u0435\u0433 \u043e\u0431\u044b\u0447\u043d\u043e\u0433\u043e \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0430, 0-16 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432 \u0431\u0435\u0437 emoji; \u043f\u0443\u0441\u0442\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 \u0443\u0434\u0430\u043b\u044f\u0435\u0442 \u0442\u0435\u0433"
+                      "description": "Тег обычного участника, 0-16 символов без emoji; пустая строка удаляет тег"
                     },
                     "chat_join_request_query_id": {
                       "type": [
@@ -3478,7 +3478,7 @@
                         "null"
                       ],
                       "default": "${join_request.query_id}",
-                      "description": "ID \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0437\u0430\u043f\u0440\u043e\u0441\u0430 \u043d\u0430 \u0432\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0435"
+                      "description": "ID специального запроса на вступление"
                     },
                     "result": {
                       "enum": [
@@ -3486,11 +3486,11 @@
                         "decline",
                         "queue"
                       ],
-                      "description": "\u0420\u0435\u0448\u0435\u043d\u0438\u0435 answer_join_request_query"
+                      "description": "Решение answer_join_request_query"
                     },
                     "web_app_url": {
                       "type": "string",
-                      "description": "HTTPS URL Mini App \u0434\u043b\u044f send_join_request_web_app"
+                      "description": "HTTPS URL Mini App для send_join_request_web_app"
                     },
                     "output_field": {
                       "type": "string",
@@ -3562,7 +3562,7 @@
                         "approve_suggested_post",
                         "decline_suggested_post"
                       ],
-                      "description": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u043d\u0430\u0434 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u043c\u0438. delete_many \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 1-100 ID; delete_all_reactions \u0443\u0434\u0430\u043b\u044f\u0435\u0442 \u0434\u043e 10000 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u0440\u0435\u0430\u043a\u0446\u0438\u0439 \u043e\u0434\u043d\u043e\u0433\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f \u0438\u043b\u0438 \u043a\u0430\u043d\u0430\u043b\u0430.",
+                      "description": "Операция над сообщениями. delete_many принимает 1-100 ID; delete_all_reactions удаляет до 10000 недавних реакций одного пользователя или канала.",
                       "default": "delete"
                     },
                     "chat_id": {
@@ -3586,7 +3586,7 @@
                         "array",
                         "string"
                       ],
-                      "description": "1-100 ID: \u043c\u0430\u0441\u0441\u0438\u0432, JSON-\u043c\u0430\u0441\u0441\u0438\u0432, \u0441\u0442\u0440\u043e\u043a\u0430 \u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043f\u044f\u0442\u0443\u044e \u0438\u043b\u0438 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440 \u0441\u043f\u0438\u0441\u043a\u0430",
+                      "description": "1-100 ID: массив, JSON-массив, строка через запятую или плейсхолдер списка",
                       "items": {
                         "type": "integer"
                       }
@@ -3597,7 +3597,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "\u041f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044c ephemeral-\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f"
+                      "description": "Получатель ephemeral-сообщения"
                     },
                     "ephemeral_message_id": {
                       "type": [
@@ -3605,7 +3605,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID ephemeral-\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f"
+                      "description": "ID ephemeral-сообщения"
                     },
                     "disable_notification": {
                       "default": false,
@@ -3624,7 +3624,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c, \u0447\u044c\u0438 \u0440\u0435\u0430\u043a\u0446\u0438\u0438 \u0443\u0434\u0430\u043b\u0438\u0442\u044c"
+                      "description": "Пользователь, чьи реакции удалить"
                     },
                     "actor_chat_id": {
                       "type": [
@@ -3632,15 +3632,15 @@
                         "integer",
                         "null"
                       ],
-                      "description": "\u041a\u0430\u043d\u0430\u043b/\u0447\u0430\u0442, \u0447\u044c\u0438 \u0440\u0435\u0430\u043a\u0446\u0438\u0438 \u0443\u0434\u0430\u043b\u0438\u0442\u044c; \u043d\u0435\u043b\u044c\u0437\u044f \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u0441 user_id"
+                      "description": "Канал/чат, чьи реакции удалить; нельзя одновременно с user_id"
                     },
                     "send_date": {
                       "type": "string",
-                      "description": "Unix timestamp \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u043d\u043e\u0433\u043e \u043f\u043e\u0441\u0442\u0430"
+                      "description": "Unix timestamp публикации предложенного поста"
                     },
                     "comment": {
                       "type": "string",
-                      "description": "\u041a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0439 \u043f\u0440\u0438 \u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0438 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u043d\u043e\u0433\u043e \u043f\u043e\u0441\u0442\u0430, 0-128 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432"
+                      "description": "Комментарий при отклонении предложенного поста, 0-128 символов"
                     },
                     "output_field": {
                       "type": "string",
@@ -3714,7 +3714,7 @@
                         "unhide_general",
                         "unpin_all_general"
                       ],
-                      "description": "\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0441 \u043e\u0431\u044b\u0447\u043d\u043e\u0439 \u0438\u043b\u0438 General-\u0442\u0435\u043c\u043e\u0439",
+                      "description": "Операция с обычной или General-темой",
                       "default": "create"
                     },
                     "chat_id": {
@@ -3732,11 +3732,11 @@
                         "null"
                       ],
                       "default": "${message.message_thread_id}",
-                      "description": "ID \u0442\u0435\u043c\u044b \u0434\u043b\u044f edit/close/reopen/delete/unpin_all"
+                      "description": "ID темы для edit/close/reopen/delete/unpin_all"
                     },
                     "name": {
                       "type": "string",
-                      "description": "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0442\u0435\u043c\u044b, \u0434\u043e 128 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432"
+                      "description": "Название темы, до 128 символов"
                     },
                     "icon_color": {
                       "anyOf": [
@@ -3762,7 +3762,7 @@
                         "integer",
                         "null"
                       ],
-                      "description": "ID custom emoji; \u043f\u0443\u0441\u0442\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 \u0443\u0434\u0430\u043b\u044f\u0435\u0442 \u0438\u043a\u043e\u043d\u043a\u0443 \u043f\u0440\u0438 edit"
+                      "description": "ID custom emoji; пустая строка удаляет иконку при edit"
                     },
                     "output_field": {
                       "type": "string",
@@ -3823,7 +3823,7 @@
                   "properties": {
                     "source": {
                       "type": "string",
-                      "description": "\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u0442\u0435\u043a\u0441\u0442 \u0441 \u043f\u043b\u0435\u0439\u0441\u0445\u043e\u043b\u0434\u0435\u0440\u0430\u043c\u0438",
+                      "description": "Исходный текст с плейсхолдерами",
                       "default": "${message.text}"
                     },
                     "operation": {
@@ -4160,7 +4160,7 @@
     {
       "name": "update_bot_dashboard",
       "title": "Configure bot settings and metrics",
-      "description": "action=layout replaces the ordered controls [{id,title}] using source IDs and revision. action=metric takes a metric_edit with the metrics.editor.revision and add/edit/remove. action=create_variable with variable, revision and confirm=true creates a standalone bot variable. action=apply changes pinned values by ID with revision, changes object and confirm=true. Requires bots:publish and explicit consent for running bot changes. Publishes changed block fields only if there is no draft. Never pass secrets.",
+      "description": "action=layout replaces the ordered controls [{id,title}] using source IDs and revision. action=metric takes a metric_edit with the metrics.editor.revision and add/edit/remove. action=create_variable with variable, revision and confirm=true creates a standalone bot variable. action=apply changes pinned values by ID with revision, changes object and confirm=true. Requires bots:publish and explicit consent for running bot changes. Publishes changed block fields only if there is no draft. For related Slack workspaces use the destination bot_id, versions.revision and confirm=true. version_source links a source_bot_id (empty string to unlink), version_draft stages the displayed diff, version_publish publishes only that unmodified draft with separate explicit consent. Never pass secrets.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4172,10 +4172,16 @@
               "layout",
               "metric",
               "apply",
-              "create_variable"
+              "create_variable",
+              "version_source",
+              "version_draft",
+              "version_publish"
             ]
           },
           "revision": {
+            "type": "string"
+          },
+          "source_bot_id": {
             "type": "string"
           },
           "controls": {
