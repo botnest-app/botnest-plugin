@@ -166,8 +166,8 @@ REMOTE_TOOLS = [
     },
     {
         "name": "list_bots",
-        "title": "List Telegram bots",
-        "description": "List Telegram bots owned by the connected BotNest user.",
+        "title": "List owned bots",
+        "description": "List owned bots, including Slack workspace installations and Telegram bots.",
         "inputSchema": {
             "type": "object",
             "properties": {},
@@ -360,6 +360,8 @@ for _tool in REMOTE_TOOLS:
         for _field in ("commands", "localizations", "menu_button", "admin_rights"):
             _tool["inputSchema"]["properties"][_field] = _ARGUMENT_SCHEMAS[_field]
 
+
+REMOTE_TOOLS.extend(_ARGUMENT_SCHEMAS["dashboard_tools"])
 
 # Bundled from the Rust gateway tool catalog so tools/list works before OAuth.
 REMOTE_TOOLS.extend(json.loads(
