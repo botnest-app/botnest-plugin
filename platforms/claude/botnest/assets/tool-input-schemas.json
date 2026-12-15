@@ -4160,7 +4160,7 @@
     {
       "name": "update_bot_dashboard",
       "title": "Configure bot settings and metrics",
-      "description": "action=layout replaces the ordered controls [{id,title}] using source IDs and revision. action=metric takes a metric_edit with the metrics.editor.revision and add/edit/remove. action=create_variable with variable, revision and confirm=true creates a standalone bot variable. action=apply changes pinned values by ID with revision, changes object and confirm=true. Requires bots:publish and explicit consent for running bot changes. Publishes changed block fields only if there is no draft. Never pass secrets.",
+      "description": "action=layout replaces the ordered controls [{id,title}] using source IDs and revision. action=metric takes a metric_edit with the metrics.editor.revision and add/edit/remove. action=create_variable with variable, revision and confirm=true creates a standalone bot variable. action=apply changes pinned values by ID with revision, changes object and confirm=true. Requires bots:publish and explicit consent for running bot changes. Publishes changed block fields only if there is no draft. For related Slack workspaces use the destination bot_id, versions.revision and confirm=true. version_source links a source_bot_id (empty string to unlink), version_draft stages the displayed diff, version_publish publishes only that unmodified draft with separate explicit consent. Never pass secrets.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4172,10 +4172,16 @@
               "layout",
               "metric",
               "apply",
-              "create_variable"
+              "create_variable",
+              "version_source",
+              "version_draft",
+              "version_publish"
             ]
           },
           "revision": {
+            "type": "string"
+          },
+          "source_bot_id": {
             "type": "string"
           },
           "controls": {

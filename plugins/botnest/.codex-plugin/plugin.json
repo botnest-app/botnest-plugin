@@ -1,6 +1,6 @@
 {
   "name": "botnest",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Create Telegram bots and work with explicitly connected private chats and groups.",
   "author": {
     "name": "botnest",
