@@ -209,7 +209,10 @@ class McpBridgeTests(unittest.TestCase):
         tools = {tool["name"]: tool for tool in self.proxy.REMOTE_TOOLS}
         flow = tools["prepare_telegram_bot"]["inputSchema"]["properties"]["flow"]
         self.assertIn("blocks", flow["properties"])
-        self.assertTrue(flow["properties"]["blocks"]["items"]["oneOf"])
+        item = flow["properties"]["blocks"]["items"]["properties"]
+        self.assertEqual(item["kind"]["type"], "string")
+        self.assertEqual(item["config"]["type"], "object")
+        self.assertIn("asset_path", tools["upload_asset"]["inputSchema"]["properties"])
         profile = tools["update_telegram_bot_profile"]["inputSchema"]["properties"]
         self.assertEqual(profile["commands"]["items"]["required"], ["command", "description"])
         self.assertIn("type", profile["menu_button"]["required"])
@@ -241,6 +244,11 @@ class McpBridgeTests(unittest.TestCase):
             "update_telegram_bot_profile": (False, True, True),
             "get_bot_dashboard": (True, False, True),
             "update_bot_dashboard": (False, True, True),
+            "get_block_schema": (True, False, True),
+            "validate_flow": (True, False, True),
+            "list_assets": (True, False, True),
+            "upload_asset": (False, True, True),
+            "preview_asset": (True, False, True),
         }
         for tool in load_json(PLUGIN / "assets" / "agent-tools.json"):
             annotation = tool["annotations"]
