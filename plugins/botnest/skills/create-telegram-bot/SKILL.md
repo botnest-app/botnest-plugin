@@ -292,6 +292,17 @@ commands, menu button, language versions, or suggested administrator rights.
   `get_telegram_bot_diagnostics` before explaining the cause. Use the returned
   executed block names and details as evidence; do not invent runtime logs.
 
+## Interactive Telegram forms
+
+Check the live catalog for widget_send, widget_answer, widget_edit and animation_send.
+Only use them when present. See https://core.telegram.org/bots/widgets for the current client profile.
+
+- In private chats use widget_send with a plain caption and literal self-contained HTML. Use CSS, SVG and buttons. Text inputs, network calls and external scripts are unavailable. For free text, ask for a normal message.
+- Keep HTML within 32768 UTF-8 bytes and 4096 bytes compressed with zlib level 9. Never include secrets or interpolate placeholders into code. Read per-message state from TelegramWidget.chatData. Set dynamic labels via textContent.
+- For a choice, use allow_queries=true and a button such as `<button onclick="TelegramWidget.request('size:M').then(a=>this.textContent=a.result)">M</button>`. Route the messaging_events input's widget_query output. Validate `${widget_query.data}` (1–64 bytes) and the submitting user before writing. Answer with widget_answer, widget_query_id `${widget_query.id}` and data within 15 seconds, including on invalid choices.
+- For persistent state use widget_edit with message_id `${widget_query.message_id}` and chat_data. Redraw on chatDataChanged. Answer and state strings each have a 1024-byte limit. Sending a widget returns `${receipt.result.message_id}` when output_field is receipt.
+- In production groups use animation_send with a Telegram file_id or public HTTPS URL and optional literal reply_markup JSON such as `{"inline_keyboard":[[{"text":"OK","callback_data":"ok"}]]}`. Route normal button clicks through callback. Group widgets currently require Telegram's test server.
+
 ## Telegram administration
 
 - Use the dedicated semantic blocks returned by the live catalog instead of an
