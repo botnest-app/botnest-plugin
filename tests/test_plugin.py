@@ -195,6 +195,28 @@ class McpBridgeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.proxy = load_proxy()
 
+    def test_sticker_resource_is_fixed_and_requires_connection(self):
+        from unittest.mock import patch
+
+        def rpc(method, **params):
+            return self.proxy.dispatch(dict(jsonrpc="2.0", id=1, method=method, params=params))
+
+        self.assertIn("resources", rpc("initialize")["result"]["capabilities"])
+        tool = next(t for t in rpc("tools/list")["result"]["tools"] if t["name"] == "preview_asset")
+        uri = tool["_meta"]["ui"]["resourceUri"]
+        view, = rpc("resources/list")["result"]["resources"]
+        self.assertEqual(view["uri"], uri)
+        self.assertEqual(view["mimeType"], "text/html;profile=mcp-app")
+        with patch.object(self.proxy, "_access_or_authorization", return_value=(None, None, True)):
+            self.assertEqual(rpc("resources/read", uri=uri)["error"]["code"], -32001)
+            self.assertEqual(rpc("resources/read", uri="file:///test")["error"]["code"], -32002)
+        with patch.object(self.proxy, "_access_or_authorization", return_value=("ok", None, None)), patch.object(
+            self.proxy, "_post_mcp", return_value={"result": {"contents": [view]}}
+        ):
+            self.assertEqual(rpc("resources/read", uri=uri)["result"]["contents"], [view])
+            view["uri"] = "file:///test"
+            self.assertIn("error", rpc("resources/read", uri=uri))
+
     def test_bridge_targets_production(self):
         expected_version = load_json(ROOT / "botnest.plugin.json")["version"]
         self.assertEqual(self.proxy.BASE_URL, "https://botnest.app")
@@ -209,7 +231,10 @@ class McpBridgeTests(unittest.TestCase):
         tools = {tool["name"]: tool for tool in self.proxy.REMOTE_TOOLS}
         flow = tools["prepare_telegram_bot"]["inputSchema"]["properties"]["flow"]
         self.assertIn("blocks", flow["properties"])
-        self.assertTrue(flow["properties"]["blocks"]["items"]["oneOf"])
+        item = flow["properties"]["blocks"]["items"]["properties"]
+        self.assertEqual(item["kind"]["type"], "string")
+        self.assertEqual(item["config"]["type"], "object")
+        self.assertIn("asset_path", tools["upload_asset"]["inputSchema"]["properties"])
         profile = tools["update_telegram_bot_profile"]["inputSchema"]["properties"]
         self.assertEqual(profile["commands"]["items"]["required"], ["command", "description"])
         self.assertIn("type", profile["menu_button"]["required"])
@@ -241,6 +266,11 @@ class McpBridgeTests(unittest.TestCase):
             "update_telegram_bot_profile": (False, True, True),
             "get_bot_dashboard": (True, False, True),
             "update_bot_dashboard": (False, True, True),
+            "get_block_schema": (True, False, True),
+            "validate_flow": (True, False, True),
+            "list_assets": (True, False, True),
+            "upload_asset": (False, True, True),
+            "preview_asset": (True, False, True),
         }
         for tool in load_json(PLUGIN / "assets" / "agent-tools.json"):
             annotation = tool["annotations"]

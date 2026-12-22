@@ -362,6 +362,13 @@ for _tool in REMOTE_TOOLS:
 
 
 REMOTE_TOOLS.extend(_ARGUMENT_SCHEMAS["dashboard_tools"])
+REMOTE_TOOLS.extend(_ARGUMENT_SCHEMAS["builder_tools"])
+for _tool in REMOTE_TOOLS:
+    if _tool["name"] == "upload_asset":
+        _tool["inputSchema"]["properties"]["asset_path"] = {
+            "type": "string",
+            "description": "Absolute local path to an approved .json vector sticker template instead of template.",
+        }
 
 # Bundled from the Rust gateway tool catalog so tools/list works before OAuth.
 REMOTE_TOOLS.extend(json.loads(
@@ -684,6 +691,25 @@ def _prepare_remote_arguments(
     tool_name: str,
     arguments: object,
 ) -> object:
+    if tool_name == "upload_asset" and isinstance(arguments, dict) and "asset_path" in arguments:
+        import gzip
+
+        prepared = dict(arguments)
+        path = Path(str(prepared.pop("asset_path")))
+        try:
+            if not path.is_absolute() or "template" in prepared or "template_gzip" in prepared:
+                raise ValueError
+            path = path.resolve(strict=True)
+            if path.suffix != ".json" or not _is_allowed_avatar_path(path) or not path.is_file():
+                raise ValueError
+            with path.open("rb") as stream:
+                raw = stream.read(2097153)
+            if len(raw) > 2097152 or json.loads(raw).get("format") != "botnest.tgs/1":
+                raise ValueError
+        except (OSError, ValueError, RecursionError, AttributeError, RuntimeError) as exc:
+            raise LocalAvatarError("invalid_sticker_template") from exc
+        prepared["template_gzip"] = base64.b64encode(gzip.compress(raw, mtime=0)).decode("ascii")
+        return prepared
     if tool_name != "update_telegram_bot_profile" or not isinstance(arguments, dict):
         return arguments
     prepared = dict(arguments)
@@ -779,7 +805,7 @@ def dispatch(message: object) -> dict[str, Any] | None:
             request_id,
             {
                 "protocolVersion": requested,
-                "capabilities": {"tools": {"listChanged": False}},
+                "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False}},
                 "serverInfo": {"name": "BotNest", "version": PLUGIN_VERSION},
                 "instructions": (
                     "Use connect_botnest when authorization is required. Show "
@@ -792,6 +818,29 @@ def dispatch(message: object) -> dict[str, Any] | None:
         )
     if method == "ping":
         return _result(request_id, {})
+    if method in ("resources/list", "resources/templates/list", "resources/read"):
+        preview = next(t for t in REMOTE_TOOLS if t["name"] == "preview_asset")
+        uri = preview["_meta"]["ui"]["resourceUri"]
+        if method == "resources/list":
+            return _result(request_id, {"resources": [
+                {"uri": uri, "name": "sticker-preview", "mimeType": "text/html;profile=mcp-app"}
+            ]})
+        if method == "resources/templates/list":
+            return _result(request_id, {"resourceTemplates": []})
+        if not isinstance(params, dict) or params.get("uri") != uri:
+            return _error(request_id, -32002, "Resource not found")
+        try:
+            token, _, authorization = _access_or_authorization()
+            if authorization or not token:
+                return _error(request_id, -32001, "Connect botnest first")
+            response = _post_mcp(token, {"jsonrpc": "2.0", "id": request_id, "method": method,
+                                         "params": {"uri": uri}})
+            contents = response["result"]["contents"]
+            if len(contents) != 1 or contents[0]["uri"] != uri or contents[0]["mimeType"] != "text/html;profile=mcp-app":
+                raise ValueError
+            return _result(request_id, {"contents": contents})
+        except (HttpFailure, OSError, ValueError, KeyError, TypeError):
+            return _error(request_id, -32002, "Preview unavailable")
     if method == "tools/list":
         return _result(request_id, {"tools": [CONNECT_TOOL, *REMOTE_TOOLS]})
     if method == "tools/call":
