@@ -900,7 +900,7 @@
     {
       "name": "preview_asset",
       "title": "Render a template",
-      "description": "Render one private asset version with sample parameters. Returns a Telegram .tgs (base64) without sending it.",
+      "description": "Render one private asset version with sample parameters. Show interactive controls without sending. For a non-UI host use include_file=true to get a base64 .tgs.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -914,6 +914,9 @@
           },
           "params": {
             "type": "object"
+          },
+          "include_file": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -941,7 +944,16 @@
               "bots:read"
             ]
           }
-        ]
+        ],
+        "ui": {
+          "resourceUri": "ui://botnest/sticker-preview-v1.html",
+          "visibility": [
+            "model",
+            "app"
+          ]
+        },
+        "openai/outputTemplate": "ui://botnest/sticker-preview-v1.html",
+        "openai/widgetAccessible": true
       },
       "annotations": {
         "readOnlyHint": true,

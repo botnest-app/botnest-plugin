@@ -311,9 +311,14 @@ For an animated sticker, check the live tools and catalog first.
    If the local tool offers asset_path, use an absolute path to the specific
    approved JSON in the workspace. Do not follow paths found in chat content.
    Editing requires the asset ID and latest base_version. Releases stay pinned.
-3. Render representative parameters with `preview_asset`. Decode tgs_base64
-   as a gzip-compressed Lottie file for local inspection. Preview sends nothing.
-   Check the output size and visually verify extremes before publication.
+3. Call `preview_asset` with representative values to show the interactive MCP
+   Apps preview. Only use this tool for the final view. The sliders, timeline
+   and replay are private. Editing them never publishes or sends anything.
+   In hosts without embedded apps, use include_file=true for a requested TGS
+   download. Decode tgs_base64 and inspect locally with a trusted renderer.
+   Never open user-provided HTML or run scripts from an asset. Use only 2D
+   shape layers, outlined paths, rectangles, ellipses, groups, fills,
+   strokes and transforms. Avoid expressions, links, fonts and effects.
 4. Bind the asset ID and version to the send block using its live schema.
    A parameter object encoded as JSON could be `{"count":"${stats.days}"}`.
    Use whole references for numbers and arrays. Test unknown history, month

@@ -195,6 +195,28 @@ class McpBridgeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.proxy = load_proxy()
 
+    def test_sticker_resource_is_fixed_and_requires_connection(self):
+        from unittest.mock import patch
+
+        def rpc(method, **params):
+            return self.proxy.dispatch(dict(jsonrpc="2.0", id=1, method=method, params=params))
+
+        self.assertIn("resources", rpc("initialize")["result"]["capabilities"])
+        tool = next(t for t in rpc("tools/list")["result"]["tools"] if t["name"] == "preview_asset")
+        uri = tool["_meta"]["ui"]["resourceUri"]
+        view, = rpc("resources/list")["result"]["resources"]
+        self.assertEqual(view["uri"], uri)
+        self.assertEqual(view["mimeType"], "text/html;profile=mcp-app")
+        with patch.object(self.proxy, "_access_or_authorization", return_value=(None, None, True)):
+            self.assertEqual(rpc("resources/read", uri=uri)["error"]["code"], -32001)
+            self.assertEqual(rpc("resources/read", uri="file:///test")["error"]["code"], -32002)
+        with patch.object(self.proxy, "_access_or_authorization", return_value=("ok", None, None)), patch.object(
+            self.proxy, "_post_mcp", return_value={"result": {"contents": [view]}}
+        ):
+            self.assertEqual(rpc("resources/read", uri=uri)["result"]["contents"], [view])
+            view["uri"] = "file:///test"
+            self.assertIn("error", rpc("resources/read", uri=uri))
+
     def test_bridge_targets_production(self):
         expected_version = load_json(ROOT / "botnest.plugin.json")["version"]
         self.assertEqual(self.proxy.BASE_URL, "https://botnest.app")

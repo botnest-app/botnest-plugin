@@ -805,7 +805,7 @@ def dispatch(message: object) -> dict[str, Any] | None:
             request_id,
             {
                 "protocolVersion": requested,
-                "capabilities": {"tools": {"listChanged": False}},
+                "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False}},
                 "serverInfo": {"name": "BotNest", "version": PLUGIN_VERSION},
                 "instructions": (
                     "Use connect_botnest when authorization is required. Show "
@@ -818,6 +818,29 @@ def dispatch(message: object) -> dict[str, Any] | None:
         )
     if method == "ping":
         return _result(request_id, {})
+    if method in ("resources/list", "resources/templates/list", "resources/read"):
+        preview = next(t for t in REMOTE_TOOLS if t["name"] == "preview_asset")
+        uri = preview["_meta"]["ui"]["resourceUri"]
+        if method == "resources/list":
+            return _result(request_id, {"resources": [
+                {"uri": uri, "name": "sticker-preview", "mimeType": "text/html;profile=mcp-app"}
+            ]})
+        if method == "resources/templates/list":
+            return _result(request_id, {"resourceTemplates": []})
+        if not isinstance(params, dict) or params.get("uri") != uri:
+            return _error(request_id, -32002, "Resource not found")
+        try:
+            token, _, authorization = _access_or_authorization()
+            if authorization or not token:
+                return _error(request_id, -32001, "Connect botnest first")
+            response = _post_mcp(token, {"jsonrpc": "2.0", "id": request_id, "method": method,
+                                         "params": {"uri": uri}})
+            contents = response["result"]["contents"]
+            if len(contents) != 1 or contents[0]["uri"] != uri or contents[0]["mimeType"] != "text/html;profile=mcp-app":
+                raise ValueError
+            return _result(request_id, {"contents": contents})
+        except (HttpFailure, OSError, ValueError, KeyError, TypeError):
+            return _error(request_id, -32002, "Preview unavailable")
     if method == "tools/list":
         return _result(request_id, {"tools": [CONNECT_TOOL, *REMOTE_TOOLS]})
     if method == "tools/call":
